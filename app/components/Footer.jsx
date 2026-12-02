@@ -17,7 +17,25 @@ export function Footer({footer: footerPromise, header, publicStoreDomain}) {
                 publicStoreDomain={publicStoreDomain}
               />
             )}
-          </footer>
+          
+            <div style={{
+              width: '100%',
+              textAlign: 'center',
+              padding: '24px 20px',
+              borderTop: '1px solid rgba(255,255,255,0.15)',
+              fontSize: '13px',
+              lineHeight: '1.8',
+              color: 'inherit'
+            }}>
+              <div>
+                © {new Date().getFullYear()} Snohomishire. All rights reserved.
+              </div>
+              <div style={{fontSize: '11px', opacity: 0.8}}>
+                Original photographs, written content, and website designs
+                may not be reproduced or distributed without prior written permission.
+              </div>
+            </div>
+</footer>
         )}
       </Await>
     </Suspense>
