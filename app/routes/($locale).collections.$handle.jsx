@@ -57,6 +57,7 @@ const paginationVariables = getPaginationVariables(request, {
     }),
   ]);
 
+
   if (!collection) {
     throw new Response(`Collection ${handle} not found`, {
       status: 404,
