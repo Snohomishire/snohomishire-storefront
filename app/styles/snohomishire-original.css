@@ -508,3 +508,32 @@ body{background-color:var(--cream);background-image:radial-gradient(#4c5c4910 .7
   background-blend-mode: normal !important;
 }
 
+
+/* Simplified mobile Black Rock heritage section */
+@media (max-width: 800px) {
+  .snohomishire-original .story {
+    display: block;
+  }
+
+  .snohomishire-original .story-visual {
+    display: none !important;
+  }
+
+  .snohomishire-original .story::after {
+    content: none !important;
+    display: none !important;
+  }
+
+  .snohomishire-original .story-copy {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 40px 24px;
+  }
+
+  .snohomishire-original .story-copy::before {
+    height: 240px;
+    max-width: 280px;
+    margin: 0 auto 28px;
+    background-size: contain;
+  }
+}
