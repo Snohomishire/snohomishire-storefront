@@ -94,7 +94,7 @@ body{background-color:var(--cream);background-image:radial-gradient(#4c5c4910 .7
 .story{background:#dfe5d7;grid-template-columns:1fr 1fr}
 .story-visual{min-height:440px;position:relative;background:linear-gradient(135deg,#879c7c,#c6d0b6)}
 .story-visual:before{content:"";position:absolute;inset:22px;border:1px solid #f7f4e8a8}
-.story-visual:after{content:"A TREE IS A PROMISE";font:800 9px Arial,sans-serif;letter-spacing:.22em}
+.story-visual:after{content:none;font:800 9px Arial,sans-serif;letter-spacing:.22em}
 .rings{width:245px;height:245px;border:1px solid #f7f4e8}
 .rings:before,.rings:after{border-color:#f7f4e8}
 .story-copy{padding:85px 8vw}
@@ -111,7 +111,7 @@ body{background-color:var(--cream);background-image:radial-gradient(#4c5c4910 .7
 .grow-arrow{font-size:18px;color:var(--gold)}
 .grow-footnote{grid-column:2;font-size:10px;color:var(--muted);margin:0}
 .newsletter{background:#c9d4bd;position:relative}
-.newsletter:before{content:"FIELD MAIL";position:absolute;top:22px;left:28px;font-size:9px;letter-spacing:.2em;font-weight:800;color:#526b55}
+.newsletter:before{content:none;position:absolute;top:22px;left:28px;font-size:9px;letter-spacing:.2em;font-weight:800;color:#526b55}
 .newsletter h2{font-size:clamp(38px,4vw,52px);letter-spacing:-.06em}
 .newsletter p{font-family:Arial,sans-serif;font-size:13px}
 .newsletter input{border-radius:0;background:#fdfbf3;border-color:#9baa92}
@@ -180,3 +180,331 @@ body{background-color:var(--cream);background-image:radial-gradient(#4c5c4910 .7
     justify-content: flex-end;
   }
 }
+
+
+/* Snohomishire homepage contact form */
+
+.snohomishire-original .nursery-contact-form {
+  max-width: 600px;
+  width: 100%;
+  margin: 32px auto;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.snohomishire-original .contact-name-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.snohomishire-original .nursery-contact-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: #34452e;
+  min-width: 0;
+}
+
+.snohomishire-original .nursery-contact-form input,
+.snohomishire-original .nursery-contact-form select,
+.snohomishire-original .nursery-contact-form textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 14px;
+  border: 1px solid #b9bdae;
+  border-radius: 3px;
+  background: #fffdf7;
+  color: #34452e;
+  font-family: Arial, sans-serif;
+  font-size: 16px;
+  outline-offset: 3px;
+}
+
+.snohomishire-original .nursery-contact-form textarea {
+  resize: vertical;
+  min-height: 140px;
+}
+
+.snohomishire-original .nursery-contact-form input:focus,
+.snohomishire-original .nursery-contact-form select:focus,
+.snohomishire-original .nursery-contact-form textarea:focus {
+  outline: 2px solid #496c4c;
+}
+
+.snohomishire-original .contact-submit {
+  background: #496c4c;
+  color: #fffdf7;
+  border: 0;
+  padding: 17px 24px;
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  border-radius: 3px;
+}
+
+.snohomishire-original .contact-submit:hover {
+  background: #34452e;
+}
+
+.snohomishire-original .contact-alternative {
+  margin: 30px auto;
+  text-align: center;
+}
+
+.snohomishire-original .contact-email-button {
+  display: inline-block;
+  border: 1px solid #496c4c;
+  padding: 13px 24px;
+  color: #34452e;
+  text-decoration: none;
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.snohomishire-original .contact-email-button:hover {
+  background: #496c4c;
+  color: #fffdf7;
+}
+
+.snohomishire-original .contact-location {
+  max-width: 600px;
+  margin: 32px auto 0;
+  padding-top: 24px;
+  border-top: 1px solid #b9bdae;
+  text-align: center;
+}
+
+.snohomishire-original .contact-location p {
+  margin: 6px auto;
+  font-size: 14px;
+}
+
+@media (max-width: 540px) {
+  .snohomishire-original .contact-name-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* Black Rock fruit crate label watermark */
+
+.snohomishire-original .story-copy {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.snohomishire-original .story-copy::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("/images/black-rock/black-rock-lithograph-straightened.webp");
+  background-repeat: no-repeat;
+  background-position: center top;
+  background-size: 90% auto;
+  opacity: 0.12;
+  filter: grayscale(100%) sepia(35%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+@media (max-width: 800px) {
+  .snohomishire-original .story-copy::before {
+    background-size: 95% auto;
+    opacity: 0.09;
+  }
+}
+
+
+/* Black Rock three-column heritage feature */
+
+.snohomishire-original .story {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr 1fr;
+  background: #263b2c;
+  align-items: stretch;
+  overflow: hidden;
+}
+
+.snohomishire-original .story-visual {
+  min-height: 540px;
+  height: 100%;
+}
+
+.snohomishire-original .story-visual::before,
+.snohomishire-original .story-visual::after {
+  content: none;
+}
+
+.snohomishire-original .story-copy {
+  padding: 65px 3vw;
+  text-align: center;
+  align-self: center;
+  color: #f8f2e4;
+  overflow: visible;
+}
+
+.snohomishire-original .story-copy::before {
+  content: none;
+}
+
+.snohomishire-original .story-copy .eyebrow {
+  color: #d3bd8e;
+  font-size: 10px;
+  letter-spacing: .18em;
+}
+
+.snohomishire-original .story-copy h2 {
+  color: #f8f2e4;
+  font-size: clamp(32px, 3.3vw, 52px);
+  line-height: 1.08;
+  letter-spacing: -.035em;
+}
+
+.snohomishire-original .story-copy p {
+  color: #e0e5d9;
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.snohomishire-original .story-copy .button {
+  background: transparent;
+  border: 1px solid #d3bd8e;
+  color: #f8f2e4;
+  padding: 16px 20px;
+}
+
+.snohomishire-original .story-copy .button:hover {
+  background: #d3bd8e;
+  color: #263b2c;
+}
+
+.snohomishire-original .story::after {
+  content: "";
+  display: block;
+  min-height: 540px;
+  background-image: url("/images/black-rock/black-rock-lithograph-straightened.webp");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+  margin: 30px 25px 30px 0;
+}
+
+@media (max-width: 800px) {
+  .snohomishire-original .story {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .snohomishire-original .story-visual {
+    grid-column: 1;
+    grid-row: 1;
+    min-height: 280px;
+  }
+
+  .snohomishire-original .story::after {
+    grid-column: 2;
+    grid-row: 1;
+    min-height: 280px;
+    margin: 12px;
+  }
+
+  .snohomishire-original .story-copy {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    padding: 45px 8vw 55px;
+  }
+}
+
+@media (max-width: 540px) {
+  .snohomishire-original .story-visual,
+  .snohomishire-original .story::after {
+    min-height: 210px;
+  }
+
+  .snohomishire-original .story-copy h2 {
+    font-size: 38px;
+  }
+}
+
+
+
+/* Black Rock archival photograph and colorized label */
+
+.snohomishire-original .story-copy::before {
+  content: "";
+  display: block;
+  position: relative;
+  inset: auto;
+  width: 100%;
+  height: 180px;
+  margin: 0 auto 25px;
+  background-image: url("/images/black-rock/black-rock-lithograph-straightened.webp");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+  filter: grayscale(100%) sepia(100%) brightness(1.2);
+  mix-blend-mode: screen;
+  opacity: 0.35;
+  z-index: auto;
+  pointer-events: none;
+}
+
+.snohomishire-original .story::after {
+  background-image: url("/images/black-rock/surviving-tree.webp");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  margin: 0;
+  min-height: 540px;
+  align-self: stretch;
+}
+
+.snohomishire-original .story-copy {
+  padding-top: 40px;
+  padding-bottom: 50px;
+}
+
+@media (max-width: 800px) {
+  .snohomishire-original .story::after {
+    min-height: 280px;
+  }
+
+  .snohomishire-original .story-copy::before {
+    height: 150px;
+    margin-bottom: 20px;
+  }
+}
+
+@media (max-width: 540px) {
+  .snohomishire-original .story::after {
+    min-height: 210px;
+  }
+
+  .snohomishire-original .story-copy::before {
+    height: 130px;
+  }
+}
+
+/* Restore authentic Black Rock fruit crate colors */
+
+.snohomishire-original .story-copy::before {
+  background-image: url("/images/black-rock/black-rock-lithograph-straightened.webp") !important;
+  filter: none !important;
+  -webkit-filter: none !important;
+  opacity: 1 !important;
+  mix-blend-mode: normal !important;
+  background-blend-mode: normal !important;
+}
+
