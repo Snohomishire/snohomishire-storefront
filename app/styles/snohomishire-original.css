@@ -142,31 +142,41 @@ body{background-color:var(--cream);background-image:radial-gradient(#4c5c4910 .7
 }
 
 /* Final Snohomishire header logo sizing */
+
 .snohomishire-original .nav .brand-image {
-  width: 160px;
-  height: 80px;
-  flex: 0 0 160px;
-  overflow: hidden;
+  width: 240px !important;
+  height: 120px !important;
+  flex: 0 0 240px;
+  overflow: visible;
 }
 
 .snohomishire-original .nav .brand-image img {
   display: block;
-  width: 140px;
-  height: 80px;
-  max-width: 100%;
-  max-height: 100%;
+  width: 210px !important;
+  height: 120px !important;
+  max-width: none !important;
+  max-height: none !important;
   object-fit: contain;
 }
 
 @media (max-width: 540px) {
   .snohomishire-original .nav .brand-image {
-    width: 140px;
-    height: 70px;
-    flex-basis: 140px;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 210px !important;
+    height: 105px !important;
+    flex-basis: 210px;
+    justify-content: center;
   }
 
   .snohomishire-original .nav .brand-image img {
-    width: 120px;
-    height: 70px;
+    width: 180px !important;
+    height: 105px !important;
+  }
+
+  .snohomishire-original .nav {
+    justify-content: flex-end;
   }
 }
