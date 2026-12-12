@@ -537,3 +537,431 @@ body{background-color:var(--cream);background-image:radial-gradient(#4c5c4910 .7
     background-size: contain;
   }
 }
+
+/* Snohomishire growing guides */
+
+.sg-page {
+  background: #f5f0e5;
+  color: #34452e;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+.sg-hero {
+  padding: 85px 24px;
+  text-align: center;
+  background: #263b2c;
+  color: #f8f2e4;
+}
+
+.sg-kicker {
+  font: 700 10px Arial, sans-serif;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
+
+.sg-hero .sg-kicker {
+  color: #d3bd8e;
+}
+
+.sg-hero h1 {
+  font-size: clamp(44px, 7vw, 86px);
+  font-weight: 400;
+  line-height: 1.05;
+  margin: 0 0 20px;
+  color: inherit;
+}
+
+.sg-hero p {
+  font-size: 22px;
+  font-style: italic;
+  color: #e0e5d9;
+}
+
+.sg-content {
+  max-width: 940px;
+  margin: auto;
+  padding: 60px 28px;
+}
+
+.sg-intro {
+  font-size: 24px;
+  line-height: 1.7;
+  margin-bottom: 45px;
+}
+
+.sg-facts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid #b9bcae;
+  border-bottom: 1px solid #b9bcae;
+  padding: 30px 0;
+  margin-bottom: 55px;
+  text-align: center;
+}
+
+.sg-facts div {
+  padding: 12px;
+}
+
+.sg-facts strong {
+  display: block;
+  font-size: 30px;
+  font-weight: 400;
+  margin-bottom: 10px;
+}
+
+.sg-facts span {
+  font: 13px Arial, sans-serif;
+}
+
+.sg-section {
+  padding: 35px 0;
+  border-bottom: 1px solid #d5d6c9;
+}
+
+.sg-section h2,
+.sg-checklist h2,
+.sg-cta h2 {
+  font-size: clamp(30px, 4vw, 44px);
+  font-weight: 400;
+  line-height: 1.15;
+  margin: 0 0 22px;
+  color: inherit;
+}
+
+.sg-section p,
+.sg-checklist li,
+.sg-cta p {
+  font: 16px/1.9 Arial, sans-serif;
+}
+
+.sg-section p {
+  margin-bottom: 18px;
+}
+
+.sg-checklist {
+  background: #e7e8dc;
+  padding: 40px;
+  margin: 50px 0;
+}
+
+.sg-checklist ul {
+  padding-left: 22px;
+  list-style: disc;
+}
+
+.sg-checklist li {
+  margin-bottom: 10px;
+}
+
+.sg-cta {
+  background: #263b2c;
+  color: #f8f2e4;
+  padding: 50px 25px;
+  text-align: center;
+}
+
+.sg-cta a {
+  display: inline-block;
+  border: 1px solid #d3bd8e;
+  color: #f8f2e4;
+  padding: 16px 24px;
+  margin-top: 20px;
+  font: 700 12px Arial, sans-serif;
+  text-decoration: none;
+}
+
+.sg-back {
+  display: inline-block;
+  margin-top: 35px;
+  color: #34452e;
+  font: 14px Arial, sans-serif;
+}
+
+@media (max-width: 600px) {
+  .sg-hero {
+    padding: 55px 20px;
+  }
+
+  .sg-content {
+    padding: 35px 22px;
+  }
+
+  .sg-intro {
+    font-size: 20px;
+  }
+
+  .sg-facts {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .sg-checklist {
+    padding: 25px;
+  }
+}
+
+/* Snohomishire illustrated growing guides */
+
+.sg-content {
+  max-width: 1160px;
+}
+
+.sg-illustrated {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 45px;
+  padding: 50px 0;
+}
+
+.sg-artwork img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid #c9bda2;
+}
+
+.sg-illustrated:nth-of-type(even) .sg-artwork {
+  order: 2;
+}
+
+.sg-illustrated:nth-of-type(even) .sg-section-copy {
+  order: 1;
+}
+
+.sg-section-copy {
+  min-width: 0;
+}
+
+@media (max-width: 800px) {
+  .sg-illustrated {
+    grid-template-columns: 1fr;
+    gap: 25px;
+    padding: 30px 0;
+  }
+
+  .sg-illustrated:nth-of-type(even) .sg-artwork,
+  .sg-illustrated:nth-of-type(even) .sg-section-copy {
+    order: 0;
+  }
+}
+
+/* Snohomishire botanical growing guide title artwork */
+
+.sg-hero-illustrated {
+  position: relative;
+  overflow: hidden;
+  padding-left: 22%;
+  padding-right: 22%;
+}
+
+.sg-hero-art {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 15%;
+  max-width: 180px;
+  height: auto;
+  color: #d3bd8e;
+  opacity: .85;
+  pointer-events: none;
+}
+
+.sg-hero-art-left {
+  left: 5%;
+}
+
+.sg-hero-art-right {
+  right: 5%;
+}
+
+@media (max-width: 800px) {
+  .sg-hero-illustrated {
+    padding: 65px 16%;
+  }
+
+  .sg-hero-art {
+    width: 12%;
+  }
+
+  .sg-hero-art-left {
+    left: 2%;
+  }
+
+  .sg-hero-art-right {
+    right: 2%;
+  }
+}
+
+@media (max-width: 540px) {
+  .sg-hero-illustrated {
+    padding: 35px 20px 110px;
+  }
+
+  .sg-hero-art {
+    top: auto;
+    bottom: 18px;
+    transform: none;
+    width: 60px;
+  }
+
+  .sg-hero-art-left {
+    left: calc(50% - 80px);
+  }
+
+  .sg-hero-art-right {
+    right: calc(50% - 80px);
+  }
+}
+
+/* Larger Pollination apple blossom illustration */
+
+.sg-hero-art-left[src$="apple-blossoms.svg"] {
+  width: 22.5%;
+  max-width: 270px;
+  left: 2%;
+}
+
+@media (max-width: 800px) {
+  .sg-hero-art-left[src$="apple-blossoms.svg"] {
+    width: 18%;
+    left: 1%;
+  }
+}
+
+@media (max-width: 540px) {
+  .sg-hero-art-left[src$="apple-blossoms.svg"] {
+    width: 90px;
+    left: calc(50% - 110px);
+  }
+}
+
+
+/* Apple pollination chart */
+.sg-poll-controls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:24px 0;font:14px Arial,sans-serif}
+.sg-poll-controls label{display:grid;gap:8px;min-width:0}.sg-poll-controls input,.sg-poll-controls select{width:100%;min-width:0;box-sizing:border-box;background:#fffaf0;color:#34452e;border:1px solid #b9bcae;padding:12px;font:inherit;border-radius:3px}
+.sg-poll-scroll{overflow:auto;max-height:620px;border:1px solid #c9bda2}.sg-poll-chart table{width:100%;border-collapse:collapse;font:14px Arial,sans-serif;min-width:480px}.sg-poll-chart thead th{position:sticky;top:0;background:#263b2c;color:#f8f2e4;z-index:1}.sg-poll-chart th,.sg-poll-chart td{padding:12px 8px;border-bottom:1px solid #d5d6c9;text-align:center}.sg-poll-chart th:first-child{text-align:left;width:40%}.sg-poll-chart tbody th{font-weight:normal}.sg-poll-chart small{display:block;font-size:11px;margin-top:5px;color:#626d58}.sg-poll-chart a{color:#34452e;text-decoration:underline}.sg-poll-dot{display:block;height:15px;min-width:15px;background:#e7e8dc;border-radius:2px}.sg-poll-dot.active{background:#637c50}.sg-poll-chart .sg-poll-note{font-size:13px;margin:16px 0}.sg-poll-chart tbody tr:nth-child(even){background:#eeeade}@media(max-width:800px){.sg-poll-controls{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Orchard planner */
+.sg-planner{border:1px solid #c9bda2;padding:clamp(16px,4vw,40px);background:#eeeade;margin-bottom:45px}.sg-planner h3{font-size:24px;margin:28px 0 14px}.sg-plan-add,.sg-plan-row{display:flex;align-items:center;gap:12px;justify-content:space-between}.sg-plan-add select{flex:1;min-width:0;padding:12px;background:#fffaf0;border:1px solid #b9bcae;color:#34452e}.sg-planner button{background:#263b2c;color:#f8f2e4;padding:10px 15px;border:1px solid #263b2c;cursor:pointer;font:14px Arial,sans-serif}.sg-planner button:disabled{opacity:.45;cursor:default}.sg-plan-row{padding:14px 0;border-bottom:1px solid #c9bda2}.sg-plan-row>div{min-width:0}.sg-plan-assessment{padding:16px;background:#f5f0e5;border:1px solid #c9bda2;margin:16px 0}.sg-plan-assessment p:last-child{margin-bottom:0}.sg-poll-dot.triploid{background:#bd9652}.sg-planner>button{margin-top:20px}.sg-planner label{font:14px Arial,sans-serif}.sg-planner label input{margin-right:8px}
+
+/* Uncertain bloom groups */
+.sg-poll-dot.uncertain{background-image:repeating-linear-gradient(135deg,transparent 0 5px,rgba(255,255,255,.55) 5px 8px)}
+
+/* Extended bloom windows */
+.sg-poll-dot.active.extended{background:#bdcbb1}
+
+/* Pollination chart readability and peak markers */
+.sg-poll-chart table{min-width:760px;font-size:15px;table-layout:fixed;border-collapse:separate;border-spacing:0}
+.sg-poll-chart th:first-child{width:25%}.sg-poll-chart th:last-child{width:24%}
+.sg-poll-chart thead th{padding:14px 5px;font-size:13px;line-height:1.3;white-space:normal}
+.sg-poll-chart tbody tr{background:#fffdf7}.sg-poll-chart tbody tr:nth-child(even){background:#e9e9dd}
+.sg-poll-chart tbody th{font-weight:600;line-height:1.4;padding:16px 10px;overflow-wrap:anywhere}
+.sg-poll-chart tbody th:first-child{position:sticky;left:0;background:inherit;z-index:1}
+.sg-poll-chart thead th:first-child{left:0;z-index:3}
+.sg-poll-chart td.sg-bloom-cell{padding:12px 0;border-left:1px solid #d5d6c9}
+.sg-bloom-bar{display:block;height:30px;line-height:30px;text-align:center;font:700 10px/30px Arial,sans-serif;color:#fff;background:transparent}
+.sg-bloom-bar.active{background:#b9c9a7}.sg-bloom-bar.triploid{background:#e5cf9e}
+.sg-bloom-bar.active.primary{background:#3d6037}.sg-bloom-bar.triploid.primary{background:#89601f}
+.sg-bloom-bar.first{border-radius:5px 0 0 5px;margin-left:3px}.sg-bloom-bar.last{border-radius:0 5px 5px 0;margin-right:3px}.sg-bloom-bar.first.last{border-radius:5px}
+.sg-bloom-bar.uncertain{background-image:repeating-linear-gradient(135deg,transparent 0 5px,rgba(255,255,255,.7) 5px 9px)}
+.sg-poll-chart small{font-size:12px}.sg-poll-chart td:last-child{font-size:13px;overflow-wrap:anywhere}
+@media(max-width:600px){.sg-poll-chart table{min-width:680px}.sg-poll-chart th:first-child{width:23%}.sg-poll-chart th:last-child{width:22%}}
+
+/* Estimated bloom tails */
+.sg-poll-chart .sg-bloom-tail{display:block;height:30px;font:700 10px/30px Arial,sans-serif;text-align:center;color:white;background:transparent;box-sizing:border-box}
+.sg-poll-chart .sg-bloom-tail.active{background:#b9c9a7}
+.sg-poll-chart .sg-bloom-tail.triploid{background:#e5cf9e}
+.sg-poll-chart .sg-bloom-tail.active.primary{background:#3d6037}
+.sg-poll-chart .sg-bloom-tail.triploid.primary{background:#89601f}
+.sg-poll-chart .sg-bloom-tail.pre{margin-left:50%;border-radius:5px 0 0 5px}
+.sg-poll-chart .sg-bloom-tail.post{margin-right:50%;border-radius:0 5px 5px 0}
+.sg-poll-chart .sg-bloom-tail.uncertain{background-image:repeating-linear-gradient(135deg,transparent 0 5px,rgba(255,255,255,.7) 5px 9px)}
+
+/* Orchard planner start over button */
+.sg-plan-heading {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  flex-wrap:wrap;
+  margin-bottom:18px;
+}
+.sg-plan-heading h2 {
+  margin:0;
+}
+.sg-planner .sg-plan-reset {
+  background:transparent;
+  color:#263b2c;
+  border:1px solid #263b2c;
+  border-radius:4px;
+  white-space:nowrap;
+}
+.sg-planner .sg-plan-reset:hover:not(:disabled) {
+  background:#263b2c;
+  color:#f8f2e4;
+}
+
+/* Growing guide checklist checkmarks */
+.sg-checklist ul {
+  list-style: none;
+  padding-left: 0;
+  margin-left: 0;
+}
+
+.sg-checklist li {
+  position: relative;
+  list-style: none;
+  padding-left: 36px;
+  margin-bottom: 16px;
+}
+
+.sg-checklist li::marker {
+  content: "";
+}
+
+.sg-checklist li::before {
+  content: "\2713";
+  position: absolute;
+  left: 0;
+  top: 4px;
+  width: 22px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #34452e;
+  color: #f8f2e4;
+  border-radius: 2px;
+  font-family: Arial, sans-serif;
+  font-size: 16px;
+  font-weight: bold;
+  line-height: 1;
+}
+
+
+/* Harvest guide */
+.hw-scroll{overflow-x:auto;margin:20px 0}.hw-table{border-collapse:collapse;width:100%;min-width:760px;font:14px/1.5 Arial,sans-serif}.hw-table th,.hw-table td{padding:12px;border:1px solid #c9cbbd;text-align:center}.hw-table th:first-child{text-align:left}.hw-table thead{background:#263b2c;color:#f8f2e4}.hw-table tbody tr:nth-child(even){background:#e7e8dc}.hw-table a{color:inherit}.hw-bar{display:block;border-radius:4px;color:#fff;background:#637c50}.hw-season-mid{background:#8b702f}.hw-season-late{background:#9b5038}.hw-note{background:#e7e8dc;padding:18px}.hw-heading{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:16px 0}.hw-heading h2{flex:1;margin:0}.hw button,.hw select,.hw input{padding:10px;border:1px solid #34452e;border-radius:4px;font:14px Arial,sans-serif}.hw button{background:#263b2c;color:#fff}.hw button:disabled{opacity:.5}.hw select,.hw input{background:#fffdf7;color:#263b2c}.hw ul{padding-left:24px;list-style:disc}@media(max-width:800px){.sg-illustrated .sg-artwork,.sg-illustrated .sg-section-copy{order:0!important}}
+
+/* Growing Guide clickable cards */
+.grow-list article {
+    position: relative;
+}
+.grow-list article h3 a {
+    color: inherit;
+    text-decoration: none;
+}
+.grow-list article h3 a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+}
+.grow-list article:hover h3 a {
+    text-decoration: underline;
+}
+.grow-list article:focus-within {
+    outline: 2px solid #637c50;
+    outline-offset: 4px;
+}
