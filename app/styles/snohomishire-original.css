@@ -965,3 +965,185 @@ body{background-color:var(--cream);background-image:radial-gradient(#4c5c4910 .7
     outline: 2px solid #637c50;
     outline-offset: 4px;
 }
+
+
+/* Snohomishire About Us page */
+
+.sno-about .sg-content {
+  max-width: 1040px;
+}
+
+.sno-about-meet {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: center;
+  padding: 0 0 48px;
+}
+
+.sno-about-placeholder {
+  aspect-ratio: 4 / 3;
+  background: #e7e8dc;
+  border: 1px solid #c9bda2;
+  color: #77836d;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  text-align: center;
+  padding: 20px;
+  font: italic 16px Georgia, serif;
+}
+
+.sno-about-coming {
+  color: #77836d;
+  font-style: italic !important;
+}
+
+.sno-about-story {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 48px 0;
+}
+
+.sno-about-story .sg-kicker,
+.sno-about-meet .sg-kicker {
+  color: #77836d;
+}
+
+.sno-about-link {
+  display: inline-block;
+  margin-top: 15px;
+  color: #34452e;
+  font-weight: bold;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+.sno-about-signature {
+  text-align: center;
+  padding: 60px 20px;
+  color: #34452e;
+}
+
+.sno-about-signature p {
+  font-style: italic;
+  font-size: 20px;
+}
+
+.sno-about-signature h2 {
+  font-size: clamp(30px, 5vw, 46px);
+  font-weight: 400;
+  font-style: italic;
+  margin: 18px 0;
+}
+
+.sno-about-signature div {
+  font: 13px/1.8 Arial, sans-serif;
+}
+
+.sno-about-button {
+  display: inline-block;
+  background: #d3bd8e;
+  color: #263b2c;
+  padding: 15px 25px;
+  margin-top: 18px;
+  text-decoration: none;
+  font: bold 13px Arial, sans-serif;
+}
+
+.sno-about-button:hover {
+  background: #f5f0e5;
+}
+
+@media (max-width: 700px) {
+  .sno-about-meet {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .sno-about-story {
+    padding: 32px 0;
+  }
+
+  .sno-about-signature {
+    padding: 40px 10px;
+  }
+}
+
+
+/* About Us orchard photographs */
+
+.sno-about-orchard {
+  display: grid;
+  grid-template-columns: 1fr 1.8fr 1fr;
+  align-items: center;
+  gap: 28px;
+  padding: 40px 30px;
+}
+
+.sno-about-apple {
+  min-width: 0;
+}
+
+.sno-about-apple a {
+  display: block;
+  color: #d3bd8e;
+  text-decoration: none;
+}
+
+.sno-about-apple img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border: 1px solid #d3bd8e;
+  transition: opacity 0.2s ease;
+}
+
+.sno-about-apple a:hover img {
+  opacity: 0.85;
+}
+
+.sno-about-apple span {
+  display: block;
+  margin-top: 12px;
+  font: italic 13px Georgia, serif;
+}
+
+.sno-about-orchard-copy {
+  min-width: 0;
+}
+
+.sno-about-orchard-copy h2 {
+  font-size: clamp(28px, 3.5vw, 42px);
+}
+
+@media (max-width: 700px) {
+  .sno-about-orchard {
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    padding: 28px 20px;
+  }
+
+  .sno-about-apple-left {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .sno-about-apple-right {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .sno-about-orchard-copy {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    padding-top: 15px;
+  }
+
+  .sno-about-apple img {
+    aspect-ratio: 1 / 1;
+  }
+}
