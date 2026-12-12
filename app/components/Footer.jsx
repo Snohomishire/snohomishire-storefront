@@ -28,11 +28,14 @@ export function Footer({footer: footerPromise, header, publicStoreDomain}) {
               color: 'inherit'
             }}>
               <div>
-                © {new Date().getFullYear()} Snohomishire. All rights reserved.
+                © {new Date().getFullYear()} Snohomishire LLC. All rights reserved.
               </div>
-              <div style={{fontSize: '11px', opacity: 0.8}}>
-                Original photographs, written content, and website designs
-                may not be reproduced or distributed without prior written permission.
+              <div style={{fontSize: '11px', opacity: 0.85, maxWidth: '850px', margin: '8px auto 0'}}>
+                All original photographs, images, illustrations, artwork, written content,
+                and website designs are the intellectual property of Snohomishire LLC,
+                unless otherwise noted. Unauthorized reproduction, distribution,
+                modification, or commercial use is prohibited without prior written
+                permission, except as permitted by law.
               </div>
             </div>
 </footer>
