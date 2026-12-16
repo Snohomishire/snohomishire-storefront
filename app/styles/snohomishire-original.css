@@ -1147,3 +1147,18 @@ body{background-color:var(--cream);background-image:radial-gradient(#4c5c4910 .7
     aspect-ratio: 1 / 1;
   }
 }
+
+
+/* Announcement bar separator */
+.announcement-separator {
+    display: inline-block;
+    margin: 0 24px;
+    font-size: 1.1em;
+    vertical-align: middle;
+}
+
+@media (max-width: 600px) {
+    .announcement-separator {
+        margin: 0 10px;
+    }
+}
