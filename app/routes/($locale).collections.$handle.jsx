@@ -142,6 +142,7 @@ function changePageSize(event) {
           <ProductItem
             key={product.id}
             product={product}
+            collectionHandle={collection.handle}
             loading={index < 8 ? 'eager' : undefined}
           />
         )}
@@ -164,6 +165,7 @@ const PRODUCT_ITEM_FRAGMENT = `#graphql
     currencyCode
   }
   fragment ProductItem on Product {
+    availableForSale
     id
     handle
     title
@@ -173,6 +175,20 @@ const PRODUCT_ITEM_FRAGMENT = `#graphql
       url
       width
       height
+    }
+    variants(first: 30) {
+      nodes {
+        availableForSale
+        title
+        selectedOptions {
+          name
+          value
+        }
+        price {
+          amount
+          currencyCode
+        }
+      }
     }
     priceRange {
       minVariantPrice {

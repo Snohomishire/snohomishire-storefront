@@ -1162,3 +1162,115 @@ body{background-color:var(--cream);background-image:radial-gradient(#4c5c4910 .7
         margin: 0 10px;
     }
 }
+
+
+/* Scrollable all-varieties harvest chart */
+.hw-all-varieties .hw-scroll {
+    max-height: 600px;
+    overflow: auto;
+    position: relative;
+    border: 1px solid #c9cdbf;
+    border-radius: 4px;
+    scrollbar-width: auto;
+}
+
+.hw-all-varieties .hw-table {
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.hw-all-varieties .hw-table thead th {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    background: #263b2c;
+    color: #f8f2e4;
+    box-shadow: 0 1px 0 #263b2c;
+}
+
+@media (max-width: 768px) {
+    .hw-all-varieties .hw-scroll {
+        max-height: 450px;
+    }
+}
+
+
+/* Harvest chart scroll indicator */
+.hw-scroll-container {
+    position: relative;
+}
+
+.hw-scroll-indicator {
+    position: relative;
+    box-sizing: border-box;
+    height: 54px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: #e7e8dc;
+    color: #34452e;
+    font: 600 12px Arial, sans-serif;
+    letter-spacing: 0.4px;
+    border-radius: 0 0 4px 4px;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.2s ease;
+}
+
+.hw-scroll-indicator.visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+.hw-scroll-indicator.visible::before {
+    content: "";
+    position: absolute;
+    bottom: 100%;
+    left: 1px;
+    right: 1px;
+    height: 28px;
+    background: linear-gradient(
+        to bottom,
+        transparent,
+        rgba(231, 232, 220, 0.95)
+    );
+    pointer-events: none;
+}
+
+.hw-scroll-arrow {
+    font-size: 24px;
+    line-height: 20px;
+}
+
+
+
+/* Scrollable all-varieties pollination chart */
+.sg-poll-all-varieties .sg-poll-scroll {
+    max-height: 600px;
+    overflow: auto;
+    position: relative;
+    border: 1px solid #c9cdbf;
+    border-radius: 4px;
+    scrollbar-width: auto;
+}
+
+.sg-poll-all-varieties table {
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.sg-poll-all-varieties thead th {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    background: #263b2c;
+    color: #f8f2e4;
+    box-shadow: 0 1px 0 #263b2c;
+}
+
+@media (max-width: 768px) {
+    .sg-poll-all-varieties .sg-poll-scroll {
+        max-height: 450px;
+    }
+}

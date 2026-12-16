@@ -135,6 +135,7 @@ const COLLECTION_ITEM_FRAGMENT = `#graphql
     currencyCode
   }
   fragment CollectionItem on Product {
+    availableForSale
     id
     handle
     title
