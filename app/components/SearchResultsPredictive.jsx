@@ -1,3 +1,4 @@
+import {SoldOutBadge} from './SoldOutBadge';
 import {Link, useFetcher} from 'react-router';
 import {Image, Money} from '@shopify/hydrogen';
 import React, {useRef, useEffect} from 'react';
@@ -195,6 +196,9 @@ function SearchResultsPredictiveProducts({term, products, closeSearch}) {
                 )}
                 <div>
                   <p>{product.title}</p>
+                    {product.availableForSale === false && (
+                      <SoldOutBadge />
+                    )}
                   <small>{price && <Money data={price} />}</small>
                 </div>
               </Link>

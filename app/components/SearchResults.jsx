@@ -1,3 +1,4 @@
+import {SoldOutBadge} from './SoldOutBadge';
 import {Link} from 'react-router';
 import {Image, Money, Pagination} from '@shopify/hydrogen';
 import {urlWithTrackingParams} from '~/lib/search';
@@ -115,6 +116,9 @@ function SearchResultsProducts({term, products}) {
                   )}
                   <div>
                     <p>{product.title}</p>
+                    {product.availableForSale === false && (
+                      <SoldOutBadge />
+                    )}
                     <small>{price && <Money data={price} />}</small>
                   </div>
                 </Link>

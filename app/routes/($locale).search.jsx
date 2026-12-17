@@ -80,6 +80,7 @@ export default function SearchPage() {
  */
 const SEARCH_PRODUCT_FRAGMENT = `#graphql
   fragment SearchProduct on Product {
+    availableForSale
     __typename
     handle
     id
@@ -189,7 +190,7 @@ export const SEARCH_QUERY = `#graphql
       query: $term,
       sortKey: RELEVANCE,
       types: [PRODUCT],
-      unavailableProducts: HIDE,
+      unavailableProducts: LAST,
     ) {
       nodes {
         ...on Product {
@@ -293,6 +294,7 @@ const PREDICTIVE_SEARCH_PAGE_FRAGMENT = `#graphql
 
 const PREDICTIVE_SEARCH_PRODUCT_FRAGMENT = `#graphql
   fragment PredictiveProduct on Product {
+    availableForSale
     __typename
     id
     title
@@ -342,6 +344,7 @@ const PREDICTIVE_SEARCH_QUERY = `#graphql
       limitScope: $limitScope,
       query: $term,
       types: $types,
+      unavailableProducts: LAST,
     ) {
       articles {
         ...PredictiveArticle

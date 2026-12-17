@@ -50,10 +50,23 @@ export function ProductForm({productOptions, selectedVariant}) {
                         border: selected
                           ? '1px solid black'
                           : '1px solid transparent',
-                        opacity: available ? 1 : 0.3,
+                        opacity: exists ? 1 : 0.3,
                       }}
                     >
                       <ProductOptionSwatch swatch={swatch} name={name} />
+                        {exists && !available && (
+                          <span
+                            style={{
+                              display: 'block',
+                              fontSize: '11px',
+                              fontWeight: '700',
+                              marginTop: '4px',
+                              color: '#263b2c',
+                            }}
+                          >
+                            SOLD OUT
+                          </span>
+                        )}
                     </Link>
                   );
                 } else {
@@ -71,7 +84,7 @@ export function ProductForm({productOptions, selectedVariant}) {
                         border: selected
                           ? '1px solid black'
                           : '1px solid transparent',
-                        opacity: available ? 1 : 0.3,
+                        opacity: exists ? 1 : 0.3,
                       }}
                       disabled={!exists}
                       onClick={() => {
@@ -84,6 +97,19 @@ export function ProductForm({productOptions, selectedVariant}) {
                       }}
                     >
                       <ProductOptionSwatch swatch={swatch} name={name} />
+                        {exists && !available && (
+                          <span
+                            style={{
+                              display: 'block',
+                              fontSize: '11px',
+                              fontWeight: '700',
+                              marginTop: '4px',
+                              color: '#263b2c',
+                            }}
+                          >
+                            SOLD OUT
+                          </span>
+                        )}
                     </button>
                   );
                 }
@@ -93,6 +119,26 @@ export function ProductForm({productOptions, selectedVariant}) {
           </div>
         );
       })}
+      {selectedVariant?.availableForSale === false ? (
+        <div
+          role="status"
+          style={{
+            width: '100%',
+            boxSizing: 'border-box',
+            backgroundColor: '#263b2c',
+            color: '#f8f2e4',
+            textAlign: 'center',
+            padding: '18px 12px',
+            fontFamily: 'Arial, sans-serif',
+            fontSize: '20px',
+            fontWeight: '700',
+            letterSpacing: '3px',
+            borderRadius: '4px',
+          }}
+        >
+          SOLD OUT
+        </div>
+      ) : (
       <AddToCartButton
         disabled={!selectedVariant || !selectedVariant.availableForSale}
         onClick={() => {
@@ -112,6 +158,7 @@ export function ProductForm({productOptions, selectedVariant}) {
       >
         {selectedVariant?.availableForSale ? 'Add to cart' : 'Sold out'}
       </AddToCartButton>
+      )}
     </div>
   );
 }

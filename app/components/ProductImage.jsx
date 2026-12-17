@@ -44,6 +44,7 @@ export function ProductImage({image, images = []}) {
       <Image
         key={selectedImage.id}
         data={selectedImage}
+        width={900}
         alt={selectedImage.altText || 'Product Image'}
         sizes="(min-width: 768px) 450px, 100vw"
         style={{
