@@ -109,6 +109,7 @@ export default function Product() {
     <div className="product">
     <ProductImage
   image={selectedVariant?.image}
+  soldOut={selectedVariant?.availableForSale === false}
   images={product.images.nodes}
 />
       <div className="product-main">

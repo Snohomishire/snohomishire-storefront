@@ -1,4 +1,4 @@
-export function SoldOutBadge() {
+export function SoldOutBadge({overlay = false}) {
   return (
     <span
       style={{
@@ -13,6 +13,16 @@ export function SoldOutBadge() {
         borderRadius: '2px',
         lineHeight: '1.4',
         whiteSpace: 'nowrap',
+        ...(overlay ? {
+          position: 'absolute',
+          top: '10px',
+          right: '10px',
+          zIndex: 2,
+          padding: '8px 12px',
+          fontSize: '11px',
+          boxShadow: '0 2px 5px rgba(0,0,0,0.15)',
+          pointerEvents: 'none',
+        } : {}),
       }}
     >
       SOLD OUT

@@ -1,10 +1,12 @@
 
 import {useEffect, useState} from 'react';
 import {Image} from '@shopify/hydrogen';
+import {SoldOutBadge} from './SoldOutBadge';
 
 /**
  * @param {{
  *   image: ProductVariantFragment['image'];
+ *   soldOut?: boolean;
  *   images?: Array<{
  *     id: string;
  *     url: string;
@@ -14,7 +16,7 @@ import {Image} from '@shopify/hydrogen';
  *   }>;
  * }}
  */
-export function ProductImage({image, images = []}) {
+export function ProductImage({image, images = [], soldOut = false}) {
   const allImages = [
     ...(image ? [image] : []),
     ...images.filter((item) => item.id !== image?.id),
@@ -41,7 +43,9 @@ export function ProductImage({image, images = []}) {
         margin: '0 auto',
       }}
     >
-      <Image
+      <div style={{position: 'relative'}}>
+        {soldOut && <SoldOutBadge overlay />}
+        <Image
         key={selectedImage.id}
         data={selectedImage}
         width={900}
@@ -56,6 +60,8 @@ export function ProductImage({image, images = []}) {
           borderRadius: '8px',
         }}
       />
+
+      </div>
 
       {allImages.length > 1 && (
         <div
