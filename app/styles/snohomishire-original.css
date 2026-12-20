@@ -1557,3 +1557,49 @@ body{background-color:var(--cream);background-image:radial-gradient(#4c5c4910 .7
         height: 240px;
     }
 }
+
+
+/* Enlarged Snohomishire homepage logo */
+
+.snohomishire-original .nav .brand-image {
+    width: 280px !important;
+    height: auto !important;
+    flex: 0 0 280px;
+}
+
+.snohomishire-original .nav .brand-image img {
+    width: 263px !important;
+    height: auto !important;
+    max-width: 100% !important;
+    max-height: none !important;
+    object-fit: contain;
+}
+
+.snohomishire-original .nav {
+    min-height: 175px;
+}
+
+@media (max-width: 540px) {
+    .snohomishire-original .nav .brand-image {
+        width: min(245px, 90vw) !important;
+        flex-basis: 245px;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+    }
+
+    .snohomishire-original .nav .brand-image img {
+        width: 225px !important;
+        height: auto !important;
+    }
+
+    .snohomishire-original .nav {
+        min-height: 155px;
+    }
+}
+
+/* Bring pronunciation closer to the logo */
+.snohomishire-original .nav .brand-pronunciation {
+    position: relative;
+    top: -10px;
+}
