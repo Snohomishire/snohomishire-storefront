@@ -1699,3 +1699,151 @@ body{background-color:var(--cream);background-image:radial-gradient(#4c5c4910 .7
 .snohomishire-original .nursery-values li { display:flex; flex-direction:column; align-items:center; gap:7px; color:#34543c; font:clamp(13px,1.5vw,17px)/1.2 Georgia,serif; padding:0 4px; text-wrap:balance; }
 .snohomishire-original .nursery-values li + li { border-left:1px solid #36533c38; }
 .snohomishire-original .nursery-values svg { display:block; width:40px; height:40px; }
+
+/* Apple Scions – Black Strawberry */
+#shop [data-collection-url$="/apple-scions"] .product-art:has(> img[src*="075D18D6-24B6-4B04-BA25-13EE61B5BDC9.heic"]) {
+  position: relative;
+}
+#shop [data-collection-url$="/apple-scions"] .product-art > img[src*="075D18D6-24B6-4B04-BA25-13EE61B5BDC9.heic"] {
+  position: absolute !important;
+  inset: 50% auto auto 50% !important;
+  width: 107% !important;
+  max-width: none !important;
+  height: auto !important;
+  min-height: 100%;
+  aspect-ratio: 1;
+  translate: -46.9% -51%;
+}
+
+/* Snohomishire philosophy photos */
+.snohomishire-original section.intro.nursery-philosophy {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, min(48vw, 640px)) minmax(0, 1fr);
+  column-gap: clamp(22px, 3.6vw, 66px);
+  padding-inline: max(4vw, (100% - 1500px) / 2);
+}
+.snohomishire-original .intro.nursery-philosophy > * {
+  grid-column: 2;
+  justify-self: center;
+  min-width: 0;
+}
+.snohomishire-original .intro.nursery-philosophy > .nursery-values { width: 100%; }
+.snohomishire-original .intro.nursery-philosophy::before,
+.snohomishire-original .intro.nursery-philosophy::after {
+  content: "";
+  grid-row: 1 / span 6;
+  grid-column: 1;
+  align-self: center;
+  width: 100%;
+  height: clamp(300px, 32vw, 440px);
+  border-radius: 6px;
+  background: url("/images/willow-king-sunlit.webp") center / cover no-repeat;
+}
+.snohomishire-original .intro.nursery-philosophy::after {
+  grid-column: 3;
+  background-position: center;
+  background-image: url("https://cdn.shopify.com/s/files/1/1032/1520/2675/files/IMG_2832.heic?v=1797807844&width=1000");
+}
+@media (max-width: 840px) {
+  .snohomishire-original section.intro.nursery-philosophy {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 12px;
+    padding-inline: 5vw;
+  }
+  .snohomishire-original .intro.nursery-philosophy > * { grid-column: 1 / -1; }
+  .snohomishire-original .intro.nursery-philosophy::before,
+  .snohomishire-original .intro.nursery-philosophy::after {
+    grid-row: 1;
+    height: min(40vw, 240px);
+    margin-bottom: 24px;
+  }
+  .snohomishire-original .intro.nursery-philosophy::after { grid-column: 2; }
+  .snohomishire-original .intro.nursery-philosophy .nursery-values li { overflow-wrap: anywhere; }
+}
+
+/* Center the Willow King fruit within the left photo */
+.snohomishire-original .intro.nursery-philosophy::before {
+  background-position: calc(50% + clamp(4.5px, 0.48vw, 6.6px)) center;
+}
+@media (max-width: 840px) {
+  .snohomishire-original .intro.nursery-philosophy::before {
+    background-size: 104% auto;
+    background-position: 11% center;
+  }
+}
+
+/* Snohomishire compact mobile hero */
+@media (max-width: 800px) {
+  .snohomishire-original section.hero {
+    min-height: 0;
+    grid-template-rows: auto auto;
+    padding-block: 0;
+  }
+  .snohomishire-original section.hero > .hero-copy {
+    min-height: 0;
+    padding-block: 24px;
+  }
+  .snohomishire-original section.hero > .hero-copy > .eyebrow {
+    margin-top: 0;
+  }
+  .snohomishire-original section.hero > .hero-copy > :last-child {
+    margin-bottom: 0;
+  }
+}
+
+/* Snohomishire mobile header rows */
+@media (max-width: 900px) {
+  .snohomishire-original header.nav {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: auto;
+    min-height: 0;
+    gap: 0;
+    padding: 8px 12px 6px;
+  }
+  .snohomishire-original header.nav .brand-image {
+    position: static;
+    transform: none;
+    flex: none;
+    margin: 0 auto;
+    width: min(210px, 62vw) !important;
+  }
+  .snohomishire-original header.nav .brand-image img {
+    width: 100% !important;
+    height: auto !important;
+  }
+  .snohomishire-original header.nav .brand-pronunciation {
+    top: 0;
+    margin: -4px 0 4px;
+  }
+  .snohomishire-original header.nav .navlinks {
+    width: min(100%, 650px);
+    display: grid;
+    grid-template-columns: repeat(4, auto);
+    gap: 0 8px;
+    justify-content: space-evenly;
+    border-top: 1px solid #36533c26;
+  }
+  .snohomishire-original header.nav .navlinks > * {
+    justify-self: center;
+    white-space: nowrap;
+  }
+  .snohomishire-original header.nav .navlinks details[open] { z-index: 31; }
+  .snohomishire-original header.nav .navlinks details > div { left: 0; right: auto; }
+  .snohomishire-original :is(#shop,#dahlias,#growing-guide,#contact) { scroll-margin-top: 200px; }
+}
+@media (max-width: 580px) {
+  .snohomishire-original header.nav .navlinks {
+    grid-template-columns: 2fr 3fr;
+    max-width: 400px;
+    letter-spacing: .08em;
+    font-size: clamp(10px, 3vw, 11px);
+  }
+  .snohomishire-original header.nav .navlinks .nursery-guides > div { left: auto; right: 0; }
+  .snohomishire-original :is(#shop,#dahlias,#growing-guide,#contact) { scroll-margin-top: 240px; }
+}
+@media (max-width: 900px) and (max-height: 520px) {
+  .snohomishire-original header.nav { position: relative; }
+  .snohomishire-original :is(#shop,#dahlias,#growing-guide,#contact) { scroll-margin-top: 12px; }
+}
