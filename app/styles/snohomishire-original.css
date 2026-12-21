@@ -1629,3 +1629,73 @@ body{background-color:var(--cream);background-image:radial-gradient(#4c5c4910 .7
   .snohomishire-original .nursery-shop-menu > div { left: 0; }
   .snohomishire-original :is(#shop,#dahlias) { scroll-margin-top: 150px; }
 }
+.snohomishire-original .navlinks .nursery-shop-menu summary { font:inherit; letter-spacing:inherit; align-items:center; }
+.snohomishire-original .navlinks { flex-wrap:wrap; }
+.snohomishire-original .nav, .snohomishire-original .navlinks { overflow:visible; }
+.snohomishire-original .navlinks .nursery-shop-menu > div { z-index:30; text-align:left; }
+.snohomishire-original #growing-guide { scroll-margin-top:150px; }
+@media(max-width:900px){
+  .snohomishire-original .nav { display:flex; flex-wrap:wrap; height:auto; justify-content:center; gap:6px; }
+  .snohomishire-original .nav .navlinks { display:flex; width:100%; justify-content:center; align-items:center; gap:2px 16px; font-size:11px; }
+  .snohomishire-original .navlinks > a { display:flex; align-items:center; min-height:44px; }
+  .snohomishire-original .navlinks .nursery-guides > div { left:auto; right:0; }
+}
+@media(max-width:540px){
+  .snohomishire-original .nav .navlinks { display:grid; grid-template-columns:auto auto; justify-content:space-evenly; }
+  .snohomishire-original .navlinks > * { justify-self:center; }
+  .snohomishire-original :is(#shop,#dahlias,#growing-guide) { scroll-margin-top:220px; }
+}
+
+/* Align top-level nursery navigation */
+.snohomishire-original .nav .navlinks {
+  align-items: center;
+}
+.snohomishire-original .nav .navlinks > details.nursery-shop-menu {
+  align-self: center;
+  margin-block: 0;
+  padding-block: 0;
+  border-block: 0;
+  position: relative;
+  top: auto;
+  bottom: auto;
+}
+.snohomishire-original .nav .navlinks > a,
+.snohomishire-original .nav .navlinks > details.nursery-shop-menu > summary {
+  display: flex;
+  align-items: center;
+  align-self: center;
+  box-sizing: border-box;
+  min-height: 44px;
+  height: auto;
+  line-height: 1.25;
+  margin-block: 0;
+  padding-block: 0;
+}
+
+/* Fruit carousel to dahlia spacing */
+.snohomishire-original #shop.shop:has(+ #dahlias) {
+  padding-bottom: clamp(32px, 4.5vw, 60px);
+}
+.snohomishire-original #shop + #dahlias.dahlia-shop {
+  margin-top: 0;
+}
+
+/* Compact homepage introduction */
+.snohomishire-original section.intro:has(+ #shop) {
+  padding-block: clamp(32px, 4vw, 52px) clamp(28px, 3vw, 40px);
+}
+.snohomishire-original section.intro + #shop.shop {
+  padding-top: clamp(28px, 3vw, 40px);
+}
+
+/* Nursery philosophy */
+.snohomishire-original .nursery-philosophy { text-align:center; color:#284836; }
+.snohomishire-original .nursery-philosophy .eyebrow { margin-bottom:10px; text-transform:uppercase; }
+.snohomishire-original .nursery-philosophy > svg { display:block; width:74px; margin:0 auto 10px; }
+.snohomishire-original .nursery-philosophy h2 { font-size:clamp(34px,4.2vw,56px); margin:0 auto 16px; max-width:19ch; line-height:1.03; text-wrap:balance; }
+.snohomishire-original .nursery-philosophy p { max-width:640px; margin:0 auto; line-height:1.6; text-wrap:pretty; }
+.snohomishire-original .nursery-philosophy .story-link { display:inline-flex; gap:10px; align-items:center; min-height:44px; margin-top:8px; font-weight:600; color:#34543c; text-decoration:underline; text-underline-offset:5px; }
+.snohomishire-original .nursery-values { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); margin:20px auto 0; max-width:700px; border-top:1px solid #36533c38; padding:18px 0 0; list-style:none; }
+.snohomishire-original .nursery-values li { display:flex; flex-direction:column; align-items:center; gap:7px; color:#34543c; font:clamp(13px,1.5vw,17px)/1.2 Georgia,serif; padding:0 4px; text-wrap:balance; }
+.snohomishire-original .nursery-values li + li { border-left:1px solid #36533c38; }
+.snohomishire-original .nursery-values svg { display:block; width:40px; height:40px; }

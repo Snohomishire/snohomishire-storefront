@@ -643,3 +643,54 @@ button.reset:hover:not(:has(> *)) {
   gap: 0.75rem;
   flex-wrap: wrap;
 }
+/* Snohomishire catalog */
+main .collection, main .products:has(.products-grid), main .product:has(> .product-main) {
+  box-sizing:border-box; width:100%; max-width:1350px; margin:0 auto;
+  padding:clamp(24px,4vw,60px) clamp(16px,4vw,54px) 64px;
+  color:#263e30;
+}
+main :is(.collection,.products,.product-main) h1 {
+  font:normal clamp(2rem,4vw,3.6rem)/1.08 Georgia,serif; letter-spacing:-.035em;
+  color:#253f30; margin:0 0 22px; text-wrap:balance;
+}
+main .products-grid {
+  display:grid!important; grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  gap:36px clamp(14px,2vw,28px)!important; align-items:start; margin-top:24px;
+}
+main .products-grid .product-item { max-width:none!important; min-width:0; }
+main .products-grid .product-item > div:first-child { border-radius:14px!important; }
+main .products-grid .product-item h4 {
+  font:normal clamp(1.12rem,1.6vw,1.48rem)/1.18 Georgia,serif!important;
+  color:#274631; margin:14px 0 6px!important;
+}
+main .products-grid .product-item:hover h4 { text-decoration:underline; text-underline-offset:4px; }
+main .products-grid .product-item > div:first-child > span {
+  font-size:10px!important; letter-spacing:.08em!important; border-radius:5px!important;
+  padding:6px 9px!important; top:8px!important; right:8px!important;
+}
+main .collection select { min-height:44px; border:1px solid #afbba8; border-radius:8px; padding:0 12px; }
+main .product:has(> .product-main) {
+  display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:clamp(24px,5vw,72px); align-items:start;
+}
+main .product:has(> .product-main) > :first-child { max-width:580px!important; min-width:0; }
+main .product .product-image img { width:100%; height:auto; border-radius:16px; }
+main .product .product-main { min-width:0; position:static; line-height:1.65; font-size:1.04rem; }
+main .product-main > br { display:none; }
+main .product-main > div { margin-bottom:1.3rem; }
+main .product-main p { margin:0 0 1em; line-height:1.65; }
+main .product-main ul { padding-left:1.35em; list-style:disc; margin:1.25rem 0; }
+main .product-main li { margin-bottom:.35em; }
+main .product-main .product-price { font-size:1.35rem; font-weight:600; }
+main .product-main .product-options-grid { display:flex; flex-wrap:wrap; gap:10px; margin:10px 0 20px; }
+main .product-main .product-options-item { min-height:44px; padding:9px 15px; border-radius:9px; }
+main .product-main form button[type=submit] { background:#284735; color:#fffaf0; border-radius:9px; min-height:48px; padding:10px 22px; }
+main .product-main form button:disabled { opacity:.7; cursor:not-allowed; }
+main :is(.products-grid,.product-main,.navlinks) :focus-visible { outline:3px solid #9b5527; outline-offset:3px; }
+@media(max-width:1000px){ main .products-grid { grid-template-columns:repeat(3,minmax(0,1fr))!important; } }
+@media(max-width:760px){
+  main .products-grid { grid-template-columns:repeat(2,minmax(0,1fr))!important; gap:26px 14px!important; }
+  main .product:has(> .product-main) { grid-template-columns:minmax(0,1fr); }
+  main .products-grid .product-item > div:first-child > span { font-size:9px!important; padding:5px 6px!important; }
+}
+@media(max-width:340px){ main .products-grid { grid-template-columns:minmax(0,1fr)!important; } }

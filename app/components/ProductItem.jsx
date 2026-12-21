@@ -131,7 +131,7 @@ export function ProductItem({product, loading, collectionHandle}) {
                 boxShadow: '0 2px 5px rgba(0,0,0,0.15)',
               }}
             >
-              SOLD OUT
+              {product.handle === 'ivanetti-dahlia-tuber' ? 'COMING SOON' : 'SOLD OUT'}
             </span>
           )}
           <Image
