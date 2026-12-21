@@ -1847,3 +1847,21 @@ body{background-color:var(--cream);background-image:radial-gradient(#4c5c4910 .7
   .snohomishire-original header.nav { position: relative; }
   .snohomishire-original :is(#shop,#dahlias,#growing-guide,#contact) { scroll-margin-top: 12px; }
 }
+
+/* Flower Collection section landing */
+.snohomishire-original section#dahlias.dahlia-shop { scroll-margin-top:187px; }
+@media (max-width:900px) {
+  .snohomishire-original section#dahlias.dahlia-shop { scroll-margin-top:208px; }
+}
+@media (max-width:580px) {
+  .snohomishire-original section#dahlias.dahlia-shop { scroll-margin-top:251px; }
+}
+@media (max-width:900px) and (max-height:520px) {
+  .snohomishire-original section#dahlias.dahlia-shop { scroll-margin-top:76px; }
+}
+@media (max-width:800px) and (max-height:800px) {
+  .snohomishire-original #dahlias .dahlia-photo-trio { height:clamp(100px, 100svh - 480px, 240px); }
+}
+@media (max-width:360px) {
+  .snohomishire-original #dahlias .dahlia-shop-copy { padding:16px; }
+}

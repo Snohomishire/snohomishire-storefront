@@ -330,6 +330,34 @@ export default function Homepage() {
     function dismiss(event) {
       const menu = current();
       if (!menu) return;
+      const flowers = event.target.closest('a[href="#dahlias"]');
+      if (event.type === 'click' && flowers && menu.contains(flowers) &&
+          !event.defaultPrevented && event.button === 0 &&
+          !event.metaKey && !event.ctrlKey && !event.altKey && !event.shiftKey) {
+        const section = document.getElementById('dahlias');
+        if (!section) return;
+        event.preventDefault();
+        menu.open = false;
+        if (location.hash !== '#dahlias') {
+          history.pushState(history.state, '', '#dahlias');
+        }
+        requestAnimationFrame(() => {
+          if (!section.isConnected) return;
+          const nav = document.querySelector('.snohomishire-original header.nav');
+          const header = document.querySelector('header.header');
+          const stickyHeight = (element) =>
+            element && ['sticky', 'fixed'].includes(getComputedStyle(element).position)
+              ? element.getBoundingClientRect().height : 0;
+          const offset = Math.max(stickyHeight(nav), stickyHeight(header)) + 12;
+          section.setAttribute('tabindex', '-1');
+          section.focus({preventScroll: true});
+          window.scrollTo({
+            top: window.scrollY + section.getBoundingClientRect().top - offset,
+            behavior: 'instant',
+          });
+        });
+        return;
+      }
       if (!menu.contains(event.target) || (event.type === 'click' && event.target.closest('a'))) {
         menu.open = false;
       }
