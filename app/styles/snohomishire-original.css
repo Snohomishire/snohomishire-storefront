@@ -1865,3 +1865,36 @@ body{background-color:var(--cream);background-image:radial-gradient(#4c5c4910 .7
 @media (max-width:360px) {
   .snohomishire-original #dahlias .dahlia-shop-copy { padding:16px; }
 }
+
+/* American table grape illustrations */
+.grape-plate {
+  width:100%;
+  aspect-ratio:4 / 3;
+  background: url('/images/growing-guide/american-grapes.webp') no-repeat 50% 100%;
+  background-size:300% 400%;
+}
+.sg-artwork.grape-plate { border:1px solid #c9bda2; }
+@media (min-width:851px) {
+  .sno-guide-groups:has(.grape-guide-card) { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (min-width:1150px) {
+  .sno-guide-groups:has(.grape-guide-card) { grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; }
+  .sno-guide-groups:has(.grape-guide-card) .sno-guide-card-body { padding:18px; }
+}
+
+/* Align Snohomishire guide headings and link rows */
+@supports (grid-template-rows: subgrid) {
+  @media (min-width:851px) {
+    .sno-guide-groups:has(.grape-guide-card) > .sno-guide-card,
+    .sno-guide-groups:has(.grape-guide-card) .sno-guide-card-body,
+    .sno-guide-groups:has(.grape-guide-card) .sno-guide-card-body > ul {
+      display:grid;
+      grid-template-rows:subgrid;
+      grid-template-columns:minmax(0,1fr);
+      row-gap:0;
+      grid-row:span 5;
+    }
+    .sno-guide-groups:has(.grape-guide-card) .sno-guide-card-body { grid-row:span 4; }
+    .sno-guide-groups:has(.grape-guide-card) .sno-guide-card-body > ul { grid-row:span 3; }
+  }
+}
