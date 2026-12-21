@@ -1603,3 +1603,29 @@ body{background-color:var(--cream);background-image:radial-gradient(#4c5c4910 .7
     position: relative;
     top: -10px;
 }
+
+.snohomishire-original .nursery-shop-menu { position: relative; z-index: 5; }
+.snohomishire-original .nursery-shop-menu summary {
+  cursor: pointer; list-style: none; display: flex; gap: 9px; align-items: center; min-height: 44px;
+}
+.snohomishire-original .nursery-shop-menu summary::-webkit-details-marker { display: none; }
+.snohomishire-original .nursery-shop-menu summary::after {
+  content: ""; width: 6px; height: 6px; border: solid currentColor; border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+.snohomishire-original .nursery-shop-menu[open] summary::after { transform: translateY(2px) rotate(225deg); }
+.snohomishire-original .nursery-shop-menu > div {
+  position: absolute; top: 100%; left: -14px; width: 222px; max-width: 90vw;
+  padding: 6px; background: #fbf9f1; border: 1px solid #d9dfd4; border-radius: 10px;
+  box-shadow: 0 10px 24px #202b271c;
+}
+.snohomishire-original .navlinks .nursery-shop-menu a {
+  display: flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 6px;
+  text-decoration: none; color: #354e3f;
+}
+.snohomishire-original .nursery-shop-menu a:is(:hover,:focus-visible) { background: #e8ede2; }
+.snohomishire-original :is(#shop,#dahlias) { scroll-margin-top: 110px; }
+@media(max-width: 760px) {
+  .snohomishire-original .nursery-shop-menu > div { left: 0; }
+  .snohomishire-original :is(#shop,#dahlias) { scroll-margin-top: 150px; }
+}
