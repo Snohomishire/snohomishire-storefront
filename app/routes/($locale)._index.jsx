@@ -330,16 +330,17 @@ export default function Homepage() {
     function dismiss(event) {
       const menu = current();
       if (!menu) return;
-      const flowers = event.target.closest('a[href="#dahlias"]');
-      if (event.type === 'click' && flowers && menu.contains(flowers) &&
+      const link = event.target.closest('a[href="#shop"], a[href="#dahlias"]');
+      if (event.type === 'click' && link && menu.contains(link) &&
           !event.defaultPrevented && event.button === 0 &&
           !event.metaKey && !event.ctrlKey && !event.altKey && !event.shiftKey) {
-        const section = document.getElementById('dahlias');
+        const hash = link.hash;
+        const section = document.getElementById(hash.slice(1));
         if (!section) return;
         event.preventDefault();
         menu.open = false;
-        if (location.hash !== '#dahlias') {
-          history.pushState(history.state, '', '#dahlias');
+        if (location.hash !== hash) {
+          history.pushState(history.state, '', hash);
         }
         requestAnimationFrame(() => {
           if (!section.isConnected) return;
