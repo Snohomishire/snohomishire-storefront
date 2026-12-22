@@ -2,7 +2,29 @@ import {useLoaderData} from 'react-router';
 import {useEffect, useState} from 'react';
 
 
-export const meta = () => [{title: 'Snohomishire | The Orchard Field Guide'}, {name: 'description', content: 'Heritage grafted apple trees, apple grafting scions, grape cuttings and fig cuttings.'}];
+export const meta = () => {
+  const title = 'Snohomishire.com';
+  const description = 'Heritage grafted apple trees, apple grafting scions, grape cuttings and fig cuttings.';
+  const image = 'https://snohomishire.com/images/snohomishire-no-tagline.webp';
+  return [
+    {title},
+    {name: 'description', content: description},
+    {property: 'og:type', content: 'website'},
+    {property: 'og:site_name', content: 'Snohomishire'},
+    {property: 'og:url', content: 'https://snohomishire.com/'},
+    {property: 'og:title', content: title},
+    {property: 'og:description', content: description},
+    {property: 'og:image', content: image},
+    {property: 'og:image:type', content: 'image/webp'},
+    {property: 'og:image:width', content: '900'},
+    {property: 'og:image:height', content: '463'},
+    {property: 'og:image:alt', content: 'Snohomishire apple and Mount Rainier logo'},
+    {name: 'twitter:card', content: 'summary_large_image'},
+    {name: 'twitter:title', content: title},
+    {name: 'twitter:description', content: description},
+    {name: 'twitter:image', content: image},
+  ];
+};
 
 // Faithful visual recreation of the supplied original HTML design.
 // Static content only: no demo cart, invented prices, or fake newsletter signup.
