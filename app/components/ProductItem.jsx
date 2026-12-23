@@ -3,90 +3,48 @@ import {Link} from 'react-router';
 import {Image, Money} from '@shopify/hydrogen';
 import {useVariantUrl} from '~/lib/variants';
 
+// The badge, price and link must all describe the same option.
+function cardVariant(product, collectionHandle) {
+  const variants = product.variants?.nodes ?? [];
+  const pattern = {
+    'apple-scions': /^scionwood$/i,
+    'pear-scions': /^scionwood$/i,
+    'grafted-apple-trees': /^(dwarf|semi[- ]?dwarf) tree$/i,
+  }[collectionHandle];
+  const matches = pattern
+    ? variants.filter((variant) =>
+        variant.selectedOptions.some(({value}) => pattern.test(value.trim())),
+      )
+    : variants;
+  // Keep a mismatched product usable if a collection is edited in Shopify.
+  const choices = matches.length ? matches : variants;
+  const available = choices.filter((variant) => variant.availableForSale);
+  return (available.length ? available : choices).reduce(
+    (best, variant) =>
+      !best || Number(variant.price.amount) < Number(best.price.amount)
+        ? variant
+        : best,
+    null,
+  );
+}
+
 /**
  * @param {{
  *   product:
  *     | CollectionItemFragment
  *     | ProductItemFragment
  *     | RecommendedProductFragment;
+ *   collectionHandle?: string;
  *   loading?: 'eager' | 'lazy';
  * }}
  */
 export function ProductItem({product, loading, collectionHandle}) {
-  const variantUrl = useVariantUrl(product.handle);
-
+  const variant = cardVariant(product, collectionHandle);
+  const variantUrl = useVariantUrl(product.handle, variant?.selectedOptions);
   const image = product.featuredImage;
-
-  const isTreeCollection =
-    collectionHandle === 'grafted-apple-trees';
-
-  const isHistoricCollection =
-    collectionHandle === 'historic-black-rock-commercial-orchard';
-
-  const isScionCollection =
-    collectionHandle === 'apple-scions';
-
-  const isCuttingCollection =
-    ['grape-cuttings', 'fig-cuttings'].includes(collectionHandle);
-
-  const showStartingAt =
-    isTreeCollection ||
-    isHistoricCollection ||
-    isScionCollection ||
-    isCuttingCollection;
-
-  const scionVariants = (product.variants?.nodes || [])
-    .filter(variant =>
-      variant.selectedOptions.some(option =>
-        /^scionwood$/i.test(option.value.trim())
-      )
-    )
-    .sort((a, b) =>
-      Number(a.price.amount) - Number(b.price.amount)
-    );
-
-  const treeVariants = (product.variants?.nodes || [])
-    .filter(variant =>
-      variant.selectedOptions.some(option =>
-        /^(dwarf|semi[- ]?dwarf) tree$/i.test(option.value.trim())
-      )
-    )
-    .sort((a, b) =>
-      Number(a.price.amount) - Number(b.price.amount)
-    );
-
-  const historicVariants = (product.variants?.nodes || [])
-    .filter(variant =>
-      variant.selectedOptions.some(option =>
-        /^(scionwood|dwarf tree|semi[- ]?dwarf tree)$/i
-          .test(option.value.trim())
-      )
-    )
-    .sort((a, b) =>
-      Number(a.price.amount) - Number(b.price.amount)
-    );
-
-  const relevantVariants = isTreeCollection
-    ? treeVariants
-    : isScionCollection
-    ? scionVariants
-    : isHistoricCollection
-    ? historicVariants
-    : null;
-
-  const isSoldOut = relevantVariants !== null
-    ? relevantVariants.length > 0 &&
-      relevantVariants.every(v => v.availableForSale === false)
-    : product.availableForSale === false;
-
-  const displayPrice = isScionCollection
-    ? scionVariants[0]?.price
-    : isHistoricCollection
-    ? historicVariants[0]?.price
-    : isTreeCollection
-    ? treeVariants[0]?.price
-    : product.priceRange.minVariantPrice;
-
+  const isSoldOut = (variant?.availableForSale ?? product.availableForSale) === false;
+  const displayPrice = variant?.price ?? product.priceRange.minVariantPrice;
+  const label = variant?.title === 'Default Title' ? null : variant?.title;
 
   return (
     <Link
@@ -163,11 +121,11 @@ export function ProductItem({product, loading, collectionHandle}) {
       <small style={{fontSize: '15px'}}>
         {displayPrice ? (
           <>
-            {showStartingAt && 'Starting at '}
+            {label && `${label} · `}
             <Money data={displayPrice} />
           </>
         ) : (
-          <span>{isTreeCollection ? 'Tree price unavailable' : 'Price unavailable'}</span>
+          <span>Price unavailable</span>
         )}
       </small>
     </Link>

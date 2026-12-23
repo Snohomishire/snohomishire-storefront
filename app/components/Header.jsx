@@ -58,12 +58,13 @@ export function HeaderMenu({
         if (!item.url) return null;
 
         // if the url is internal, we strip the domain
-        const url =
+        const menuUrl =
           item.url.includes('myshopify.com') ||
           item.url.includes(publicStoreDomain) ||
           item.url.includes(primaryDomainUrl)
             ? new URL(item.url).pathname
             : item.url;
+        const url = menuUrl.replace(/\/pages\/contact\/?$/i, '/#contact');
         return (
           <NavLink
             className="header-menu-item"

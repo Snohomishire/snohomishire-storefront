@@ -233,7 +233,7 @@ button.reset:hover:not(:has(> *)) {
   padding: 0 1rem;
   position: sticky;
   top: 0;
-  z-index: 1;
+  z-index: 8;
 }
 
 .header-menu-mobile-toggle {
@@ -694,3 +694,13 @@ main :is(.products-grid,.product-main,.navlinks) :focus-visible { outline:3px so
   main .products-grid .product-item > div:first-child > span { font-size:9px!important; padding:5px 6px!important; }
 }
 @media(max-width:340px){ main .products-grid { grid-template-columns:minmax(0,1fr)!important; } }
+
+/* Keep only the cart/search bar pinned as the orchard masthead scrolls away. */
+.snohomishire-original header.nav {
+  position: relative;
+  top: auto;
+}
+
+.snohomishire-original section:is(#shop, #dahlias, #growing-guide, #contact) {
+  scroll-margin-top: calc(var(--header-height) + 12px) !important;
+}

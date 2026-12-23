@@ -146,6 +146,14 @@ const COLLECTION_ITEM_FRAGMENT = `#graphql
       width
       height
     }
+    variants(first: 30) {
+      nodes {
+        availableForSale
+        title
+        selectedOptions { name value }
+        price { ...MoneyCollectionItem }
+      }
+    }
     priceRange {
       minVariantPrice {
         ...MoneyCollectionItem
