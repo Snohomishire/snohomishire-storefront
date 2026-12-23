@@ -1,3 +1,5 @@
+import {categoryFor} from '~/lib/shipping-category';
+import {ShippingZip} from '~/components/ShippingZip';
 import {useLoaderData} from 'react-router';
 import {
   getSelectedProductOptions,
@@ -109,7 +111,6 @@ export default function Product() {
     <div className="product">
     <ProductImage
   image={selectedVariant?.image}
-  soldOut={selectedVariant?.availableForSale === false}
   images={product.images.nodes}
 />
       <div className="product-main">
@@ -123,8 +124,8 @@ export default function Product() {
           productOptions={productOptions}
           selectedVariant={selectedVariant}
         />
-        <br />
-        <br />
+        <ShippingZip key={selectedVariant?.id} category={categoryFor({...selectedVariant, product})} />
+        <p className="care-shortcuts"><a href="/shipping">Shipping information</a> · <a href="/faq">FAQ</a></p>
         <p>
           <strong>Description</strong>
         </p>

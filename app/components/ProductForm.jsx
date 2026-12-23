@@ -19,7 +19,7 @@ export function ProductForm({productOptions, selectedVariant}) {
 
         return (
           <div className="product-options" key={option.name}>
-            <h5>{option.name}</h5>
+            <h5>{option.name === 'Size' && option.optionValues.some(v => v.name === 'Scionwood') ? 'Product type' : option.name}</h5>
             <div className="product-options-grid">
               {option.optionValues.map((value) => {
                 const {
@@ -54,19 +54,7 @@ export function ProductForm({productOptions, selectedVariant}) {
                       }}
                     >
                       <ProductOptionSwatch swatch={swatch} name={name} />
-                        {exists && !available && (
-                          <span
-                            style={{
-                              display: 'block',
-                              fontSize: '11px',
-                              fontWeight: '700',
-                              marginTop: '4px',
-                              color: '#263b2c',
-                            }}
-                          >
-                            SOLD OUT
-                          </span>
-                        )}
+                      {available && !selected && <small> · In stock</small>}
                     </Link>
                   );
                 } else {
@@ -86,6 +74,7 @@ export function ProductForm({productOptions, selectedVariant}) {
                           : '1px solid transparent',
                         opacity: exists ? 1 : 0.3,
                       }}
+                      aria-pressed={selected}
                       disabled={!exists}
                       onClick={() => {
                         if (!selected) {
@@ -97,47 +86,23 @@ export function ProductForm({productOptions, selectedVariant}) {
                       }}
                     >
                       <ProductOptionSwatch swatch={swatch} name={name} />
-                        {exists && !available && (
-                          <span
-                            style={{
-                              display: 'block',
-                              fontSize: '11px',
-                              fontWeight: '700',
-                              marginTop: '4px',
-                              color: '#263b2c',
-                            }}
-                          >
-                            SOLD OUT
-                          </span>
-                        )}
+                      {available && !selected && <small> · In stock</small>}
                     </button>
                   );
                 }
               })}
             </div>
-            <br />
           </div>
         );
       })}
+      {selectedVariant?.title === 'Scionwood' && (
+        <p className="scion-unit">One piece for grafting, typically 8–10 inches long. No roots.</p>
+      )}
       {selectedVariant?.availableForSale === false ? (
-        <div
-          role="status"
-          style={{
-            width: '100%',
-            boxSizing: 'border-box',
-            backgroundColor: '#263b2c',
-            color: '#f8f2e4',
-            textAlign: 'center',
-            padding: '18px 12px',
-            fontFamily: 'Arial, sans-serif',
-            fontSize: '20px',
-            fontWeight: '700',
-            letterSpacing: '3px',
-            borderRadius: '4px',
-          }}
-        >
-          SOLD OUT
-        </div>
+        <p className="orchard-stock" role="status">
+          <strong>Sold out</strong>
+          {selectedVariant.title !== 'Default Title' && <> · {selectedVariant.title}</>}
+        </p>
       ) : (
       <AddToCartButton
         disabled={!selectedVariant || !selectedVariant.availableForSale}

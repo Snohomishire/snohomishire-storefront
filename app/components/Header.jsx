@@ -1,3 +1,4 @@
+import {NurseryLinks, shopLinks} from './NurseryLinks';
 import {Suspense} from 'react';
 import {Await, NavLink, useAsyncValue} from 'react-router';
 import {useAnalytics, useOptimisticCart} from '@shopify/hydrogen';
@@ -10,8 +11,10 @@ export function Header({header, isLoggedIn, cart, publicStoreDomain}) {
   const {shop, menu} = header;
   return (
     <header className="header">
+      <HeaderMenuMobileToggle />
       <NavLink prefetch="intent" to="/" style={activeLinkStyle} end>
         <strong>{shop.name}</strong>
+        <img className="compact-logo" alt={shop.name} width="100" height="51" src="/images/snohomishire-no-tagline.webp" />
       </NavLink>
       <HeaderMenu
         menu={menu}
@@ -44,18 +47,26 @@ export function HeaderMenu({
   return (
     <nav className={className} role="navigation">
       {viewport === 'mobile' && (
-        <NavLink
-          end
-          onClick={close}
-          prefetch="intent"
-          style={activeLinkStyle}
-          to="/"
-        >
-          Home
-        </NavLink>
+        <>
+          <NurseryLinks mobile onNavigate={close} />
+          <NavLink onClick={close} to="/account">My account</NavLink>
+          <NavLink onClick={close} to="/collections/all">All products</NavLink>
+          <NavLink onClick={close} to="/">Home</NavLink>
+        </>
+      )}
+      {viewport === 'desktop' && (
+        <details className="header-shop-menu">
+          <summary>Shop</summary>
+          <div>{shopLinks.map(([label, path]) => (
+            <NavLink key={path} to={path} onClick={e => {e.currentTarget.closest('details').open = false;}}>{label}</NavLink>
+          ))}</div>
+        </details>
       )}
       {(menu || FALLBACK_HEADER_MENU).items.map((item) => {
         if (!item.url) return null;
+        if (/^(shop|shop now)$/i.test(item.title)) return null;
+        if (viewport === 'mobile' && /^(home|catalog|all products)$/i.test(item.title)) return null;
+        if (viewport === 'mobile' && /\/pages\/contact\/?$/i.test(item.url)) return null;
 
         // if the url is internal, we strip the domain
         const menuUrl =
@@ -89,8 +100,7 @@ export function HeaderMenu({
 function HeaderCtas({isLoggedIn, cart}) {
   return (
     <nav className="header-ctas" role="navigation">
-      <HeaderMenuMobileToggle />
-      <NavLink prefetch="intent" to="/account" style={activeLinkStyle}>
+      <NavLink className="desktop-account" prefetch="intent" to="/account" style={activeLinkStyle}>
         <Suspense fallback="Sign in">
           <Await resolve={isLoggedIn} errorElement="Sign in">
             {(isLoggedIn) => (isLoggedIn ? 'Account' : 'Sign in')}
@@ -110,7 +120,7 @@ function HeaderMenuMobileToggle() {
       className="header-menu-mobile-toggle reset"
       onClick={() => open('mobile')}
     >
-      <h3>☰</h3>
+      <span aria-hidden="true">☰</span><span>Menu</span>
     </button>
   );
 }

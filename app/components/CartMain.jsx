@@ -2,6 +2,8 @@ import {useOptimisticCart} from '@shopify/hydrogen';
 import {Link} from 'react-router';
 import {useAside} from '~/components/Aside';
 import {CartLineItem} from '~/components/CartLineItem';
+import {ShippingZip} from './ShippingZip';
+import {shippingConfig} from '~/lib/shipping-config';
 import {CartSummary} from './CartSummary';
 /**
  * Returns a map of all line items and their children.
@@ -75,6 +77,7 @@ export function CartMain({layout, cart: originalCart}) {
             })}
           </ul>
         </div>
+        {cartHasItems && shippingConfig.enabled && <ShippingZip cart />}
         {cartHasItems && <CartSummary cart={cart} layout={layout} />}
       </div>
     </section>
