@@ -1,3 +1,4 @@
+import {shopMenuMarkup} from '~/components/NurseryLinks';
 import {useLoaderData} from 'react-router';
 import {useEffect, useState} from 'react';
 
@@ -215,7 +216,10 @@ const COLLECTION_SLIDER_CSS = `
 export default function Homepage() {
   const {images} = useLoaderData();
 
-  let markup = originalHomepageMarkup;
+  let markup = originalHomepageMarkup.replace(
+    /(<details[^>]*class="nursery-shop-menu"[^>]*><summary>Shop Now<\/summary>)<div>.*?<\/div>(<\/details>)/,
+    (_, start, end) => start + shopMenuMarkup() + end,
+  );
 
   const cards = markup.split('<article class="product">');
 

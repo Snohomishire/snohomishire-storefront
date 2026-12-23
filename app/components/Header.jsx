@@ -1,4 +1,4 @@
-import {NurseryLinks, shopLinks} from './NurseryLinks';
+import {NurseryLinks, ShopLinks} from './NurseryLinks';
 import {Suspense} from 'react';
 import {Await, NavLink, useAsyncValue} from 'react-router';
 import {useAnalytics, useOptimisticCart} from '@shopify/hydrogen';
@@ -50,21 +50,19 @@ export function HeaderMenu({
         <>
           <NurseryLinks mobile onNavigate={close} />
           <NavLink onClick={close} to="/account">My account</NavLink>
-          <NavLink onClick={close} to="/collections/all">All products</NavLink>
           <NavLink onClick={close} to="/">Home</NavLink>
         </>
       )}
       {viewport === 'desktop' && (
         <details className="header-shop-menu">
-          <summary>Shop</summary>
-          <div>{shopLinks.map(([label, path]) => (
-            <NavLink key={path} to={path} onClick={e => {e.currentTarget.closest('details').open = false;}}>{label}</NavLink>
-          ))}</div>
+          <summary>Shop Now</summary>
+          <ShopLinks onNavigate={e => {e.currentTarget.closest('details').open = false;}} />
         </details>
       )}
       {(menu || FALLBACK_HEADER_MENU).items.map((item) => {
         if (!item.url) return null;
-        if (/^(shop|shop now)$/i.test(item.title)) return null;
+        if (/\/(?:collections\/(?:all|apple-scions|pear-scions|grafted-apple-trees|grape-cuttings|fig-cuttings|dahlia-tubers)|shop\/(?:scionwood|cuttings|grafted-trees))\/?(?:[?#].*)?$/i.test(item.url)) return null;
+        if (/^(shop|shop now|catalog|all products)$/i.test(item.title)) return null;
         if (viewport === 'mobile' && /^(home|catalog|all products)$/i.test(item.title)) return null;
         if (viewport === 'mobile' && /\/pages\/contact\/?$/i.test(item.url)) return null;
 

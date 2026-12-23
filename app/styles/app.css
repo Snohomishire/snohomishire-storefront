@@ -762,3 +762,86 @@ main .product-main .orchard-stock {border-left:4px solid #456448;background:#f3f
 .shipping-zip-form {display:grid;gap:8px;margin:16px 0;padding:14px;border:1px solid #d1c9ae;border-radius:8px}
 .shipping-zip-form input,.shipping-zip-form select,.shipping-zip-form button {min-height:44px;max-width:100%;padding:8px;border:1px solid #9ca99f;border-radius:4px}
 .shipping-zip-form button {background:#284735;color:#fffaf0;cursor:pointer}
+
+/* Nursery collection landing pages — editorial styling, scoped to these routes. */
+.orchard-category {
+  --category-ink:#253b30;
+  --category-muted:#4c6051;
+  --category-accent:#8c502f;
+  --category-paper:#fcf8ed;
+  max-width:1400px;
+  margin:0 auto;
+  padding:18px clamp(16px,4vw,58px) 60px;
+  color:var(--category-ink);
+  font-family:Arial,Helvetica,sans-serif;
+}
+.orchard-category-breadcrumb {display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin:0 0 16px;font-size:13px;color:var(--category-muted)}
+.orchard-category-breadcrumb a:hover {text-decoration:underline;text-underline-offset:3px}
+.orchard-category-hero {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:410px;border:1px solid #c9cdbb;background:#e8ecdf;overflow:hidden}
+.orchard-category--trees .orchard-category-hero {background:#e4eadc}
+.orchard-category--cuttings .orchard-category-hero {background:#eee9d9}
+.orchard-category-copy {padding:clamp(32px,5vw,78px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;min-width:0}
+.orchard-category-copy h1 {margin:0 0 16px;color:var(--category-ink);font:normal clamp(42px,5.6vw,76px)/1.04 Georgia,serif;letter-spacing:-.045em;text-wrap:balance}
+.orchard-category-headline {font:italic clamp(21px,2.4vw,32px)/1.25 Georgia,serif;color:var(--category-accent);margin:0 0 20px;text-wrap:balance}
+.orchard-category-description {font:16px/1.7 Arial,sans-serif;color:var(--category-muted);max-width:43ch;margin:0 0 25px}
+.orchard-category-button {background:var(--category-ink);color:#fffaf0;display:inline-flex;align-items:center;justify-content:space-between;gap:22px;padding:14px 19px;font-size:14px;line-height:1.3;font-weight:700;min-height:48px}
+.orchard-category-button:hover {background:#435b43;color:white;text-decoration:none}
+.orchard-category-hero-image {position:relative;overflow:hidden;min-height:100%;background:#dce4d4}
+.orchard-category-hero-image img {position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 48%;display:block}
+.orchard-category--trees .orchard-category-hero-image img {object-position:center 48%}
+.orchard-category-content {max-width:1140px;margin:0 auto;padding:42px 0 0;scroll-margin-top:calc(var(--header-height,64px) + 16px)}
+.orchard-category-content > h2 {font:normal clamp(27px,3vw,38px)/1.15 Georgia,serif;margin:0 0 20px;letter-spacing:-.025em;color:var(--category-ink)}
+.orchard-category-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.orchard-category-card {display:flex;flex-direction:column;background:var(--category-paper);color:var(--category-ink);border:1px solid #cfd2bf;text-decoration:none;overflow:hidden;min-width:0;transition:box-shadow .2s,border-color .2s}
+.orchard-category-card:hover {border-color:#6a825e;box-shadow:0 6px 18px #263b301a;text-decoration:none}
+.orchard-category-card-image {aspect-ratio:16/8;overflow:hidden;background:#e9e6d8}
+.orchard-category-card-image img {width:100%;height:100%;max-width:none;object-fit:cover;display:block}
+.orchard-category--scion .orchard-category-card:first-child img {object-position:center 44%}
+.orchard-category--cuttings .orchard-category-card:last-child img {object-fit:contain;background:#f5f0e5}
+.orchard-category-card-copy {padding:clamp(20px,3vw,31px);display:flex;flex:1;flex-direction:column;align-items:flex-start}
+.orchard-category-card-copy h3 {margin:0 0 10px;font:normal clamp(25px,3vw,35px)/1.13 Georgia,serif;color:var(--category-ink)}
+.orchard-category-card-copy p {margin:0 0 20px;color:var(--category-muted);font:15px/1.6 Arial,sans-serif;max-width:50ch}
+.orchard-category-card-link {margin-top:auto;font-weight:700;color:#334e38;display:inline-flex;gap:12px;align-items:center;font-size:14px;border-bottom:1px solid #76866d;padding:0 0 4px}
+.orchard-category-grid--single {grid-template-columns:1fr}
+.orchard-category-grid--single .orchard-category-card {display:grid;grid-template-columns:1fr 1fr;align-items:stretch}
+.orchard-category-grid--single .orchard-category-card-image {aspect-ratio:16/9}
+.orchard-category-grid--single .orchard-category-card-copy {justify-content:center;padding:clamp(24px,4vw,50px)}
+.orchard-category-grid--single .orchard-category-card-link {margin-top:0}
+.orchard-category-advice {margin:36px 0 0;padding:26px 0;border-top:1px solid #b7c1a9;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:center}
+.orchard-category-advice h2 {font:normal 26px/1.2 Georgia,serif;color:var(--category-ink);margin:0 0 10px}
+.orchard-category-advice p {font:15px/1.7 Arial,sans-serif;color:var(--category-muted);max-width:67ch;margin:0}
+.orchard-category-help-links {display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.orchard-category-help-links a {display:inline-flex;gap:10px;color:var(--category-ink);font-size:14px;font-weight:700;padding:8px 0;border-bottom:1px solid #8e9d81;text-decoration:none}
+.orchard-category :is(a,button):focus-visible {outline:3px solid #99592e;outline-offset:4px}
+@media(max-width:750px) {
+  .orchard-category {padding:14px 16px 34px}
+  .orchard-category-hero {grid-template-columns:1fr;min-height:0}
+  .orchard-category-copy {padding:30px 23px}
+  .orchard-category-copy h1 {font-size:clamp(39px,9vw,58px)}
+  .orchard-category-hero-image {min-height:0;aspect-ratio:16/9}
+  .orchard-category-content {padding-top:30px}
+  .orchard-category-grid {grid-template-columns:1fr;gap:16px}
+  .orchard-category-grid--single .orchard-category-card {grid-template-columns:1fr}
+  .orchard-category-grid--single .orchard-category-card-copy {padding:22px}
+  .orchard-category-card-image {aspect-ratio:16/8.5}
+  .orchard-category-advice {grid-template-columns:1fr;gap:12px;margin-top:26px}
+}
+@media(prefers-reduced-motion:reduce) {.orchard-category-card {transition:none}}
+
+/* A single grouped Shop Now menu, with direct collection links. */
+.shop-link-group {padding:2px 0}
+.shop-link-groups .shop-link-parent {font-weight:700}
+.shop-link-groups .shop-link-children {list-style:none;margin:0 0 3px 12px;padding:0 0 0 10px;border-left:1px solid #acb9a3}
+.shop-link-groups .shop-link-children li {list-style:none;margin:0;padding:0}
+.shop-link-groups .shop-link-children a {font-weight:400}
+.shop-link-groups .shop-link-all {border-top:1px solid #ccd1c1;margin-top:5px;padding-top:10px}
+.header-shop-menu > .shop-link-groups {width:240px;max-height:calc(100dvh - 90px);overflow-y:auto}
+.header-shop-menu .shop-link-groups a {display:flex;align-items:center;min-height:34px;padding:6px 9px;border-radius:4px}
+.header-shop-menu .shop-link-groups a:hover {background:#e8ede2;text-decoration:none}
+.nursery-links .shop-link-children a {padding-left:4px}
+.header-menu-mobile .shop-link-groups .shop-link-parent {padding-left:10px}
+.header-menu-mobile .shop-link-groups .shop-link-children {margin-left:19px}
+.orchard-footer .shop-link-groups .shop-link-children {border-color:#ffffff55}
+.orchard-footer .shop-link-groups .shop-link-all {border-color:#ffffff55}
+main .snohomishire-original .nursery-shop-menu > .shop-link-groups {width:244px;max-height:calc(100dvh - 165px);overflow-y:auto}
+main .snohomishire-original .navlinks .nursery-shop-menu .shop-link-groups a {min-height:34px;padding:6px 10px}
