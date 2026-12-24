@@ -1,3 +1,4 @@
+import {isScionwoodVariant, scionStockLabel} from '~/lib/scion-inventory';
 
 import {Link} from 'react-router';
 import {Image, Money} from '@shopify/hydrogen';
@@ -38,12 +39,16 @@ function cardVariant(product, collectionHandle) {
  *   loading?: 'eager' | 'lazy';
  * }}
  */
-export function ProductItem({product, loading, collectionHandle}) {
+export function ProductItem({product, loading, collectionHandle, scionInventory = {}}) {
   const variant = cardVariant(product, collectionHandle);
   const variantUrl = useVariantUrl(product.handle, variant?.selectedOptions);
   const image = product.featuredImage;
   const isSoldOut = (variant?.availableForSale ?? product.availableForSale) === false;
   const displayPrice = variant?.price ?? product.priceRange.minVariantPrice;
+  const stock = ['apple-scions', 'pear-scions'].includes(collectionHandle) &&
+    isScionwoodVariant(variant, product, collectionHandle)
+    ? scionStockLabel(variant, scionInventory[variant.id])
+    : null;
   const label = variant?.title === 'Default Title' ? null : variant?.title;
 
   return (
@@ -128,6 +133,7 @@ export function ProductItem({product, loading, collectionHandle}) {
           <span>Price unavailable</span>
         )}
       </small>
+      {stock && <p className="scion-stock-count" style={{margin:'5px 0 0',fontSize:'13px',fontWeight:600,color:isSoldOut?'#626b61':'#2d6040'}}>{stock}</p>}
     </Link>
   );
 }

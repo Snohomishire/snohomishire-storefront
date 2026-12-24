@@ -1,3 +1,4 @@
+import {getScionInventory, collectionScions} from '~/lib/scion-inventory.server';
 import {redirect, useLoaderData, useLocation, useNavigate} from 'react-router';
 import {getPaginationVariables, Analytics} from '@shopify/hydrogen';
 import {PaginatedResourceSection} from '~/components/PaginatedResourceSection';
@@ -48,6 +49,7 @@ const paginationVariables = getPaginationVariables(request, {
 
   const [{collection}] = await Promise.all([
     storefront.query(COLLECTION_QUERY, {
+      ...( ['apple-scions','pear-scions'].includes(handle) ? {cache:storefront.CacheNone()} : {}),
       variables: {
   handle,
   ...paginationVariables,
@@ -67,10 +69,19 @@ const paginationVariables = getPaginationVariables(request, {
   // The API handle might be localized, so redirect to the localized handle
   redirectIfHandleIsLocalized(request, {handle, data: collection});
 
-  return {
-  collection,
-  pageSize,
-};
+  const scionInventory = ['apple-scions', 'pear-scions'].includes(collection.handle)
+    ? await getScionInventory(storefront, collectionScions(collection.products.nodes, collection.handle))
+    : {};
+  // Keep inventory with each node so Hydrogen's accumulated pagination retains it.
+  if (['apple-scions', 'pear-scions'].includes(collection.handle)) {
+    collection.products.nodes = collection.products.nodes.map(product => ({
+      ...product,
+      scionInventory: Object.fromEntries((product.variants?.nodes ?? [])
+        .filter(variant => Object.hasOwn(scionInventory, variant.id))
+        .map(variant => [variant.id, scionInventory[variant.id]])),
+    }));
+  }
+  return {collection, pageSize};
 }
 
 /**
@@ -143,6 +154,7 @@ function changePageSize(event) {
             key={product.id}
             product={product}
             collectionHandle={collection.handle}
+            scionInventory={product.scionInventory}
             loading={index < 8 ? 'eager' : undefined}
           />
         )}
@@ -178,6 +190,7 @@ const PRODUCT_ITEM_FRAGMENT = `#graphql
     }
     variants(first: 30) {
       nodes {
+        id
         availableForSale
         title
         selectedOptions {

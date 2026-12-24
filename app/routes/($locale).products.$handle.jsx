@@ -1,3 +1,5 @@
+import {getScionInventory, productScions} from '~/lib/scion-inventory.server';
+import {isScionwoodVariant, scionStockLabel} from '~/lib/scion-inventory';
 import {categoryFor} from '~/lib/shipping-category';
 import {ShippingZip} from '~/components/ShippingZip';
 import {useLoaderData} from 'react-router';
@@ -69,6 +71,7 @@ async function loadCriticalData({context, params, request}) {
 
   return {
     product,
+    scionInventory: await getScionInventory(storefront, productScions(product)),
   };
 }
 
@@ -87,7 +90,7 @@ function loadDeferredData({context, params}) {
 
 export default function Product() {
   /** @type {LoaderReturnData} */
-  const {product} = useLoaderData();
+  const {product, scionInventory} = useLoaderData();
 
   // Optimistically selects a variant with given available variant information
   const selectedVariant = useOptimisticVariant(
@@ -123,6 +126,7 @@ export default function Product() {
         <ProductForm
           productOptions={productOptions}
           selectedVariant={selectedVariant}
+          scionStock={isScionwoodVariant(selectedVariant, product) ? scionStockLabel(selectedVariant, scionInventory?.[selectedVariant.id]) : null}
         />
         <ShippingZip key={selectedVariant?.id} category={categoryFor({...selectedVariant, product})} />
         <p className="care-shortcuts"><a href="/shipping">Shipping information</a> · <a href="/faq">FAQ</a></p>
