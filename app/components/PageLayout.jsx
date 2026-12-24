@@ -26,6 +26,23 @@ export function PageLayout({
       <CartAside cart={cart} />
       <SearchAside />
       <MobileMenuAside header={header} publicStoreDomain={publicStoreDomain} />
+      <div
+        className="nursery-opening-announcement"
+        style={{
+          backgroundColor: '#e9d9b7',
+          color: '#223c30',
+          textAlign: 'center',
+          fontFamily: 'Arial, Helvetica, sans-serif',
+          fontWeight: 700,
+          fontSize: 'clamp(11px, 2.4vw, 14px)',
+          lineHeight: 1.35,
+          letterSpacing: '0.07em',
+          padding: '9px 16px',
+          borderBottom: '1px solid #d1c9ae',
+        }}
+      >
+        Officially opening January 2027!
+      </div>
       {header && (
         <Header
           header={header}
