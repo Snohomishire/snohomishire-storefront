@@ -123,17 +123,51 @@ export function ProductItem({product, loading, collectionHandle, scionInventory 
         {product.title}
       </h4>
 
-      <small style={{fontSize: '15px'}}>
-        {displayPrice ? (
-          <>
-            {label && `${label} · `}
-            <Money data={displayPrice} />
-          </>
-        ) : (
-          <span>Price unavailable</span>
-        )}
-      </small>
-      {stock && <p className="scion-stock-count" style={{margin:'5px 0 0',fontSize:'13px',fontWeight:600,color:isSoldOut?'#626b61':'#2d6040'}}>{stock}</p>}
+      {stock ? (
+        <>
+          {label && (
+            <small style={{display: 'block', fontSize: '12px', color: '#626b61', marginBottom: '3px'}}>
+              {label}
+            </small>
+          )}
+          <div
+            className="scion-stock-row"
+            style={{
+              display: 'flex',
+              alignItems: 'baseline',
+              justifyContent: 'space-between',
+              gap: '6px',
+              fontSize: '15px',
+              lineHeight: 1.35,
+            }}
+          >
+            {displayPrice ? <Money data={displayPrice} /> : <span>Price unavailable</span>}
+            <span
+              className="scion-stock-count"
+              style={{
+                fontSize: '13px',
+                fontWeight: 600,
+                color: isSoldOut ? '#626b61' : '#2d6040',
+                whiteSpace: 'nowrap',
+                textAlign: 'right',
+              }}
+            >
+              {stock}
+            </span>
+          </div>
+        </>
+      ) : (
+        <small style={{fontSize: '15px'}}>
+          {displayPrice ? (
+            <>
+              {label && `${label} · `}
+              <Money data={displayPrice} />
+            </>
+          ) : (
+            <span>Price unavailable</span>
+          )}
+        </small>
+      )}
     </Link>
   );
 }
