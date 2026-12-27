@@ -96,7 +96,7 @@ export function ProductForm({productOptions, selectedVariant, scionStock}) {
         );
       })}
       {selectedVariant?.title === 'Scionwood' && (
-        <p className="scion-unit">One piece for grafting, typically 8–10 inches long. No roots.</p>
+        <p className="scion-unit">One piece for grafting, typically 8–10 inches long.</p>
       )}
       {scionStock && <p className="scion-stock-count" role="status" style={{fontSize:'15px',fontWeight:600,color:'#2d6040'}}>{scionStock}</p>}
       {selectedVariant?.availableForSale === false ? (
