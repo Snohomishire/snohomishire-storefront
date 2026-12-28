@@ -38,15 +38,13 @@ export default function AboutUs() {
       <div className="sg-content">
 
         <section className="sg-section sno-about-meet">
-          <div className="sno-about-placeholder">
-            <svg viewBox="0 0 100 100" width="76"
-              fill="none" stroke="currentColor"
-              strokeWidth="1.5" aria-hidden="true">
-              <path d="M50 85V25M50 47C20 47 16 22 16 22C42 20 50 37 50 47M50 61C80 61 84 36 84 36C60 34 50 49 50 61M50 32C35 22 42 8 50 5C58 14 65 23 50 32"/>
-              <path d="M30 85H70"/>
-            </svg>
-            <span>Family photograph coming soon</span>
-          </div>
+          <img
+            src="/images/bryan-and-lyndsay.webp"
+            alt="Bryan and Lyndsay Glover together outdoors"
+            width={2048}
+            height={1536}
+            style={{width: '100%', height: 'auto', display: 'block', border: '1px solid #c9bda2'}}
+          />
           <div className="sg-section-copy">
             <div className="sg-kicker">MEET THE GROWERS</div>
             <h2>Bryan &amp; Lyndsay Glover</h2>
