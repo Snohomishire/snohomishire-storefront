@@ -21,12 +21,12 @@ export async function loader({request, context}) {
     ? predictiveSearch({request, context})
     : regularSearch({request, context});
 
-  searchPromise.catch((error) => {
+  return searchPromise.catch((error) => {
     console.error(error);
-    return {term: '', result: null, error: error.message};
+    return {term: '', result: null, error: 'Search is temporarily unavailable. Please try again.'};
   });
 
-  return await searchPromise;
+
 }
 
 /**
@@ -56,7 +56,7 @@ export default function SearchPage() {
         )}
       </SearchForm>
       {error && <p style={{color: 'red'}}>{error}</p>}
-      {!term || !result?.total ? (
+      {!term.trim() || error ? null : !result?.total ? (
         <SearchResults.Empty />
       ) : (
         <SearchResults result={result} term={term}>
@@ -69,7 +69,7 @@ export default function SearchPage() {
           )}
         </SearchResults>
       )}
-      <Analytics.SearchView data={{searchTerm: term, searchResults: result}} />
+      {term && result && <Analytics.SearchView data={{searchTerm: term, searchResults: result}} />}
     </div>
   );
 }
@@ -81,6 +81,7 @@ export default function SearchPage() {
 const SEARCH_PRODUCT_FRAGMENT = `#graphql
   fragment SearchProduct on Product {
     availableForSale
+    priceRange { minVariantPrice { amount currencyCode } maxVariantPrice { amount } }
     __typename
     handle
     id
@@ -220,7 +221,8 @@ async function regularSearch({request, context}) {
   const {storefront} = context;
   const url = new URL(request.url);
   const variables = getPaginationVariables(request, {pageBy: 8});
-  const term = String(url.searchParams.get('q') || '');
+  const term = String(url.searchParams.get('q') || '').trim();
+  if (!term) return {type: 'regular', term, error: null, result: null};
 
   // Search articles, pages, and products for the `q` term
   const {errors, ...items} = await storefront.query(SEARCH_QUERY, {
@@ -295,6 +297,7 @@ const PREDICTIVE_SEARCH_PAGE_FRAGMENT = `#graphql
 const PREDICTIVE_SEARCH_PRODUCT_FRAGMENT = `#graphql
   fragment PredictiveProduct on Product {
     availableForSale
+    priceRange { minVariantPrice { amount currencyCode } maxVariantPrice { amount } }
     __typename
     id
     title

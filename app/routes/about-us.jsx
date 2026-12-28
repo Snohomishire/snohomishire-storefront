@@ -49,10 +49,8 @@ export default function AboutUs() {
             <div className="sg-kicker">MEET THE GROWERS</div>
             <h2>Bryan &amp; Lyndsay Glover</h2>
             <p>Owners of Snohomishire LLC</p>
-            <p className="sno-about-coming">
-              More about our family and how Snohomishire
-              came to be will be added soon.
-            </p>
+            <p>We’re Bryan and Lyndsay, the family behind Snohomishire. Here in Snohomish, Washington, we grow fruit trees and share the varieties we love with other home gardeners.</p>
+            <p>One of our favorite parts of growing fruit is learning the stories behind it. In 2024, our family rediscovered Jacobs Sweet, an apple we’re working to preserve for the next generation.</p>
           </div>
         </section>
 

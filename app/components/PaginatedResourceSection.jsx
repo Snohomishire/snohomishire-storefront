@@ -10,11 +10,12 @@ export function PaginatedResourceSection({
   children,
   ariaLabel,
   resourcesClassName,
+  filterNode,
 }) {
   return (
     <Pagination connection={connection}>
       {({nodes, isLoading, PreviousLink, NextLink}) => {
-        const resourcesMarkup = nodes.map((node, index) =>
+        const resourcesMarkup = (filterNode ? nodes.filter(filterNode) : nodes).map((node, index) =>
           children({node, index}),
         );
 
@@ -29,6 +30,7 @@ export function PaginatedResourceSection({
                 </span>
               )}
             </PreviousLink>
+            {filterNode && !resourcesMarkup.length && <p role="status">No in-stock items to show here. Clear the filter to see all varieties.</p>}
             {resourcesClassName ? (
               <div
                 aria-label={ariaLabel}

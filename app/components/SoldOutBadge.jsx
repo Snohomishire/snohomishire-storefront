@@ -1,4 +1,4 @@
-export function SoldOutBadge({overlay = false}) {
+export function SoldOutBadge({overlay = false, comingSoon = false}) {
   return (
     <span
       style={{
@@ -25,7 +25,7 @@ export function SoldOutBadge({overlay = false}) {
         } : {}),
       }}
     >
-      SOLD OUT
+      {comingSoon ? 'COMING SOON' : 'SOLD OUT'}
     </span>
   );
 }

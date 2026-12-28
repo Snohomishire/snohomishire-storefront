@@ -181,7 +181,8 @@ function SearchResultsPredictiveProducts({term, products, closeSearch}) {
             term: term.current,
           });
 
-          const price = product?.selectedOrFirstAvailableVariant?.price;
+          const price = product.priceRange.minVariantPrice;
+          const varies = Number(price.amount) < Number(product.priceRange.maxVariantPrice.amount);
           const image = product?.selectedOrFirstAvailableVariant?.image;
           return (
             <li className="predictive-search-result-item" key={product.id}>
@@ -197,9 +198,9 @@ function SearchResultsPredictiveProducts({term, products, closeSearch}) {
                 <div>
                   <p>{product.title}</p>
                     {product.availableForSale === false && (
-                      <SoldOutBadge />
+                      <SoldOutBadge comingSoon={product.handle === 'ivanetti-dahlia-tuber'} />
                     )}
-                  <small>{price && <Money data={price} />}</small>
+                  <small>{varies && 'From '}<Money as="span" data={price} /></small>
                 </div>
               </Link>
             </li>

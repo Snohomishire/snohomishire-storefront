@@ -845,3 +845,10 @@ main .product-main .orchard-stock {border-left:4px solid #456448;background:#f3f
 .orchard-footer .shop-link-groups .shop-link-all {border-color:#ffffff55}
 main .snohomishire-original .nursery-shop-menu > .shop-link-groups {width:244px;max-height:calc(100dvh - 165px);overflow-y:auto}
 main .snohomishire-original .navlinks .nursery-shop-menu .shop-link-groups a {min-height:34px;padding:6px 10px}
+
+.collection-directory {padding: 1rem 0; border-top: 1px solid #d5d9c9}
+.collection-directory h2 {margin: 0 0 .5rem}
+.collection-directory > a {display:inline-block; padding:.4rem 1.3rem .4rem 0}
+.catalog-tools {display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin:20px 0}
+.catalog-tools label {display:inline-flex;align-items:center;gap:8px;margin-right:10px;cursor:pointer}
+.catalog-tools input[type=checkbox] {width:18px;height:18px;margin:0;accent-color:#263b2c}

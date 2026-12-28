@@ -105,7 +105,8 @@ function SearchResultsProducts({term, products}) {
               term,
             });
 
-            const price = product?.selectedOrFirstAvailableVariant?.price;
+            const price = product.priceRange.minVariantPrice;
+          const varies = Number(price.amount) < Number(product.priceRange.maxVariantPrice.amount);
             const image = product?.selectedOrFirstAvailableVariant?.image;
 
             return (
@@ -117,9 +118,9 @@ function SearchResultsProducts({term, products}) {
                   <div>
                     <p>{product.title}</p>
                     {product.availableForSale === false && (
-                      <SoldOutBadge />
+                      <SoldOutBadge comingSoon={product.handle === 'ivanetti-dahlia-tuber'} />
                     )}
-                    <small>{price && <Money data={price} />}</small>
+                    <small>{varies && 'From '}<Money as="span" data={price} /></small>
                   </div>
                 </Link>
               </div>

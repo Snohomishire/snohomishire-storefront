@@ -1,33 +1,9 @@
+import {cardVariant} from '~/lib/catalog.js';
 import {isScionwoodVariant, scionStockLabel} from '~/lib/scion-inventory';
 
 import {Link} from 'react-router';
 import {Image, Money} from '@shopify/hydrogen';
 import {useVariantUrl} from '~/lib/variants';
-
-// The badge, price and link must all describe the same option.
-function cardVariant(product, collectionHandle) {
-  const variants = product.variants?.nodes ?? [];
-  const pattern = {
-    'apple-scions': /^scionwood$/i,
-    'pear-scions': /^scionwood$/i,
-    'grafted-apple-trees': /^(dwarf|semi[- ]?dwarf) tree$/i,
-  }[collectionHandle];
-  const matches = pattern
-    ? variants.filter((variant) =>
-        variant.selectedOptions.some(({value}) => pattern.test(value.trim())),
-      )
-    : variants;
-  // Keep a mismatched product usable if a collection is edited in Shopify.
-  const choices = matches.length ? matches : variants;
-  const available = choices.filter((variant) => variant.availableForSale);
-  return (available.length ? available : choices).reduce(
-    (best, variant) =>
-      !best || Number(variant.price.amount) < Number(best.price.amount)
-        ? variant
-        : best,
-    null,
-  );
-}
 
 /**
  * @param {{

@@ -1,3 +1,4 @@
+import {cardVariant, categories} from '~/lib/catalog.js';
 import {getScionInventory, collectionScions} from '~/lib/scion-inventory.server';
 import {redirect, useLoaderData, useLocation, useNavigate} from 'react-router';
 import {getPaginationVariables, Analytics} from '@shopify/hydrogen';
@@ -9,7 +10,9 @@ import {ProductItem} from '~/components/ProductItem';
  * @type {Route.MetaFunction}
  */
 export const meta = ({data}) => {
-  return [{title: `Snohomishire | ${data?.collection.title ?? ''} Collection`}];
+  const group = data?.collection;
+  const [title, description] = categories[group?.handle] ?? [group?.title || 'Collection', group?.description || 'Explore seasonal varieties at Snohomishire.'];
+  return [{title: title + ' | Snohomishire'}, {name: 'description', content: description}];
 };
 
 /**
@@ -35,9 +38,9 @@ async function loadCriticalData({context, params, request}) {
   const {storefront} = context;
   const url = new URL(request.url);
 const requestedPageSize = Number(url.searchParams.get('pageSize'));
-const pageSize = [12, 24, 48, 100].includes(requestedPageSize)
+const pageSize = url.searchParams.has('stock') ? 100 : [12, 24, 48, 100].includes(requestedPageSize)
   ? requestedPageSize
-  : 12;
+  : ['apple-scions','pear-scions','grafted-apple-trees'].includes(handle) ? 100 : 12;
 
 const paginationVariables = getPaginationVariables(request, {
   pageBy: pageSize,
@@ -97,7 +100,16 @@ function loadDeferredData({context}) {
 export default function Collection() {
   /** @type {LoaderReturnData} */
  const {collection, pageSize} = useLoaderData();
-const location = useLocation();
+  const location = useLocation();
+  const stockOnly = new URLSearchParams(location.search).has('stock');
+  function filterStock(event) {
+    const params = new URLSearchParams(location.search);
+    if (event.target.checked) params.set('stock', '1');
+    else params.delete('stock');
+    params.delete('cursor');
+    params.delete('direction');
+    navigate({pathname:location.pathname, search:params.toString()}, {preventScrollReset:true});
+  }
 const navigate = useNavigate();
 
 function changePageSize(event) {
@@ -114,16 +126,10 @@ function changePageSize(event) {
 
   return (
     <div className="collection">
-      <h1>{collection.title}</h1>
-     <div
-  style={{
-    display: 'flex',
-    justifyContent: 'flex-end',
-    alignItems: 'center',
-    gap: '10px',
-    margin: '20px 0',
-  }}
->
+      <h1>{categories[collection.handle]?.[0] ?? collection.title}</h1>
+      <div className="catalog-tools">
+        <label><input type="checkbox" checked={stockOnly} onChange={filterStock} /> In stock only</label>
+        {!stockOnly && (collection.products.nodes.length > 12 || collection.products.pageInfo.hasNextPage || collection.products.pageInfo.hasPreviousPage) && <div>
   <label htmlFor="products-per-page">Products per page:</label>
 
   <select
@@ -144,9 +150,11 @@ function changePageSize(event) {
     <option value="48">48</option>
     <option value="100">100</option>
   </select>
-</div>
+        </div>}
+      </div>
       <PaginatedResourceSection
         connection={collection.products}
+        filterNode={stockOnly ? product => cardVariant(product, collection.handle)?.availableForSale ?? product.availableForSale : undefined}
         resourcesClassName="products-grid"
       >
         {({node: product, index}) => (

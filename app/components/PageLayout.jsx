@@ -41,7 +41,7 @@ export function PageLayout({
           borderBottom: '1px solid #d1c9ae',
         }}
       >
-        Officially opening January 2027!
+        Opening January 2027
       </div>
       {header && (
         <Header

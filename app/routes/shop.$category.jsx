@@ -45,8 +45,8 @@ const categories = {
   },
   cuttings: {
     title: 'Cuttings',
-    headline: 'Grow something from a cutting.',
-    description: 'Start a grapevine or fig of your own. Explore cuttings for home propagation and give your garden a new place to grow.',
+    headline: 'Grow a vine or fig of your own.',
+    description: 'Choose a grape or fig variety and start a new plant from a dormant cutting.',
     hero: images.grapes,
     heroAlt: 'Clusters of purple table grapes growing on a leafy vine',
     tone: 'cuttings',

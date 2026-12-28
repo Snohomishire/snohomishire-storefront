@@ -1,3 +1,4 @@
+import {productDescription} from '~/lib/catalog.js';
 import {getScionInventory, productScions} from '~/lib/scion-inventory.server';
 import {isScionwoodVariant, scionStockLabel} from '~/lib/scion-inventory';
 import {categoryFor} from '~/lib/shipping-category';
@@ -21,7 +22,8 @@ import {redirectIfHandleIsLocalized} from '~/lib/redirect';
  */
 export const meta = ({data}) => {
   return [
-    {title: `Snohomishire | ${data?.product.title ?? ''}`},
+    {title: `${data?.product.title ?? 'Product'} | Snohomishire`},
+    {name: 'description', content: productDescription(data?.product)},
     {
       rel: 'canonical',
       href: `/products/${data?.product.handle}`,
@@ -124,6 +126,7 @@ export default function Product() {
         />
         <br />
         <ProductForm
+          comingSoon={product.handle === 'ivanetti-dahlia-tuber'}
           productOptions={productOptions}
           selectedVariant={selectedVariant}
           scionStock={isScionwoodVariant(selectedVariant, product) ? scionStockLabel(selectedVariant, scionInventory?.[selectedVariant.id]) : null}
