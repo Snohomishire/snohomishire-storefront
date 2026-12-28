@@ -856,3 +856,20 @@ main .snohomishire-original .navlinks .nursery-shop-menu .shop-link-groups a {mi
 main .product-main .scion-testing {font-size:.96rem;color:#344d39}
 .scion-testing a {color:inherit;text-decoration:underline;text-underline-offset:3px}
 #virus-testing {scroll-margin-top:7rem}
+
+/* Let items and checkout scroll together when the terms expand. */
+.cart-main:has(.cart-summary-page) {height:auto;max-height:none}
+aside .cart-main:has(.cart-summary-aside) {
+  max-height:calc(100dvh - var(--header-height) - 2rem);
+  overscroll-behavior:contain;
+}
+.cart-summary-aside {position:static;width:100%}
+.cancellation-notice {
+  max-width:42rem;margin:1rem 0;padding:14px 16px;
+  background:#f3f2e6;border-left:3px solid #456448;border-radius:4px;
+  color:#254232;font:normal .94rem/1.5 Arial,sans-serif;overflow-wrap:anywhere;
+}
+.cancellation-notice p {margin:.4rem 0 .65rem}
+.cancellation-notice summary {cursor:pointer;font-weight:600}
+.cancellation-notice a {color:inherit;text-decoration:underline}
+.cart-subtotal {gap:.5rem}

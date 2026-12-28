@@ -1,3 +1,4 @@
+import {CancellationTerms} from '~/components/CancellationTerms';
 import {Link, useSearchParams} from 'react-router';
 
 export const meta = () => [{title: 'Frequently asked questions | Snohomishire'}];
@@ -48,6 +49,10 @@ export default function FAQ() {
         <p>We ship on Mondays. Shipping timing depends on your USDA growing zone and the type of plant material ordered. See <Link to="/shipping">shipping information</Link> for details.</p>
         <p>Because we ship living plant material, weather conditions may require us to adjust your shipping date. Scionwood is particularly sensitive to warm temperatures, and we may delay or restrict shipments to protect its quality.</p>
         <p>If your shipping date needs to change, we will notify you by email.</p>
+      </details>
+      <details id="order-cancellations">
+        <summary>Can I change or cancel my order?</summary>
+        <CancellationTerms />
       </details>
       <details>
         <summary>Do you offer a growing or grafting guarantee?</summary>

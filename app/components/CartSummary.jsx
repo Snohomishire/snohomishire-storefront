@@ -1,3 +1,4 @@
+import {CancellationNotice} from './CancellationTerms';
 import {CartForm, Money} from '@shopify/hydrogen';
 import {useEffect, useId, useRef, useState} from 'react';
 import {useFetcher} from 'react-router';
@@ -50,6 +51,7 @@ function CartCheckoutActions({checkoutUrl}) {
 
   return (
     <div>
+      <CancellationNotice />
       <a href={checkoutUrl} target="_self">
         <p>Continue to Checkout &rarr;</p>
       </a>
