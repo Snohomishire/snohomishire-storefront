@@ -26,7 +26,8 @@ export default function FAQ() {
       </details>
       <details id="virus-testing" open={showVirusTesting}>
         <summary>Do you test your scionwood for viruses?</summary>
-        <p>We don’t test our scionwood for viruses, including apple mosaic virus (ApMV). Apple mosaic virus can spread through grafting, and symptoms can be easy to miss on some varieties. We can’t guarantee that our scionwood is virus-free.</p>
+        <p>We take great care in selecting healthy-looking scionwood from our trees and make every effort to provide high-quality grafting material.</p>
+        <p>However, we do not test our scionwood for viruses, including apple mosaic virus (ApMV). Apple mosaic virus can spread through grafting, and symptoms can be difficult to detect in some varieties. For this reason, we cannot guarantee that our scionwood is virus-free.</p>
       </details>
       <details>
         <summary>How should I store my scionwood until I’m ready to graft?</summary>
