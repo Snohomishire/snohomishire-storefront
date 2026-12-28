@@ -4,11 +4,12 @@ import {useAside} from './Aside';
 
 /**
  * @param {{
+ *   isScionwood: boolean;
  *   productOptions: MappedProductOptions[];
  *   selectedVariant: ProductFragment['selectedOrFirstAvailableVariant'];
  * }}
  */
-export function ProductForm({productOptions, selectedVariant, scionStock, comingSoon = false}) {
+export function ProductForm({productOptions, selectedVariant, isScionwood, scionStock, comingSoon = false}) {
   const navigate = useNavigate();
   const {open} = useAside();
   return (
@@ -97,6 +98,12 @@ export function ProductForm({productOptions, selectedVariant, scionStock, coming
       })}
       {selectedVariant?.title === 'Scionwood' && (
         <p className="scion-unit">One piece for grafting, typically 8–10 inches long.</p>
+      )}
+      {isScionwood && (
+        <p className="scion-testing">
+          We don’t test our scionwood for viruses, including apple mosaic virus.{' '}
+          <Link to="/faq?topic=virus-testing#virus-testing">Learn about virus testing</Link>
+        </p>
       )}
       {scionStock && <p className="scion-stock-count" role="status" style={{fontSize:'15px',fontWeight:600,color:'#2d6040'}}>{scionStock}</p>}
       {selectedVariant?.availableForSale === false ? (

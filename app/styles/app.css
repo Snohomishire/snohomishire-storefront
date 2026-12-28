@@ -852,3 +852,7 @@ main .snohomishire-original .navlinks .nursery-shop-menu .shop-link-groups a {mi
 .catalog-tools {display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin:20px 0}
 .catalog-tools label {display:inline-flex;align-items:center;gap:8px;margin-right:10px;cursor:pointer}
 .catalog-tools input[type=checkbox] {width:18px;height:18px;margin:0;accent-color:#263b2c}
+
+main .product-main .scion-testing {font-size:.96rem;color:#344d39}
+.scion-testing a {color:inherit;text-decoration:underline;text-underline-offset:3px}
+#virus-testing {scroll-margin-top:7rem}

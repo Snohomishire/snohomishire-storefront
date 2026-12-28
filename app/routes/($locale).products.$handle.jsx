@@ -110,6 +110,7 @@ export default function Product() {
     selectedOrFirstAvailableVariant: selectedVariant,
   });
 
+  const isScionwood = isScionwoodVariant(selectedVariant, product);
   const {title, descriptionHtml} = product;
 
   return (
@@ -129,7 +130,8 @@ export default function Product() {
           comingSoon={product.handle === 'ivanetti-dahlia-tuber'}
           productOptions={productOptions}
           selectedVariant={selectedVariant}
-          scionStock={isScionwoodVariant(selectedVariant, product) ? scionStockLabel(selectedVariant, scionInventory?.[selectedVariant.id]) : null}
+          isScionwood={isScionwood}
+          scionStock={isScionwood ? scionStockLabel(selectedVariant, scionInventory?.[selectedVariant.id]) : null}
         />
         <ShippingZip key={selectedVariant?.id} category={categoryFor({...selectedVariant, product})} />
         <p className="care-shortcuts"><a href="/shipping">Shipping information</a> · <a href="/faq">FAQ</a></p>

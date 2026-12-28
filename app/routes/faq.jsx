@@ -1,13 +1,15 @@
-import {Link} from 'react-router';
+import {Link, useSearchParams} from 'react-router';
 
 export const meta = () => [{title: 'Frequently asked questions | Snohomishire'}];
 
 export default function FAQ() {
+  const [params] = useSearchParams();
+  const showVirusTesting = params.get('topic') === 'virus-testing';
   return (
     <article className="nursery-help">
       <p className="care-label">Customer care</p>
       <h1>Frequently asked questions</h1>
-      <details open>
+      <details open={!showVirusTesting}>
         <summary>Should I order scionwood or a tree?</summary>
         <p>If you want to grow a particular variety without having to graft it yourself, we recommend purchasing a grafted tree.</p>
         <p>Scionwood is intended for those who want to graft a variety onto compatible rootstock or an existing tree. It is a great way to add multiple varieties to a single tree, expand your collection, or preserve rare and heirloom varieties.</p>
@@ -21,6 +23,10 @@ export default function FAQ() {
       <details>
         <summary>What can I graft onto?</summary>
         <p>Use compatible apple rootstock or an established apple tree for apple scions. For pear scions, choose compatible pear rootstock or a pear tree. If you’re unsure, send us the names of the variety and rootstock before ordering.</p>
+      </details>
+      <details id="virus-testing" open={showVirusTesting}>
+        <summary>Do you test your scionwood for viruses?</summary>
+        <p>We don’t test our scionwood for viruses, including apple mosaic virus (ApMV). Apple mosaic virus can spread through grafting, and symptoms can be easy to miss on some varieties. We can’t guarantee that our scionwood is virus-free.</p>
       </details>
       <details>
         <summary>How should I store my scionwood until I’m ready to graft?</summary>
