@@ -1,3 +1,4 @@
+import {cartHasGrapes, grapeNotice, shippingStates, grapeBlockReason} from '../lib/grape-shipping.js';
 import {CancellationNotice} from './CancellationTerms';
 import {CartForm, Money} from '@shopify/hydrogen';
 import {useEffect, useId, useRef, useState} from 'react';
@@ -38,23 +39,55 @@ export function CartSummary({cart, layout}) {
         giftCardHeadingId={giftCardHeadingId}
         giftCardInputId={giftCardInputId}
       />
-      <CartCheckoutActions checkoutUrl={cart?.checkoutUrl} />
+      {cart?.isOptimistic ? (
+        <p role="status">Updating cart…</p>
+      ) : (
+        <CartCheckoutActions
+          key={cart?.id}
+          checkoutUrl={cart?.checkoutUrl}
+          hasGrapes={cartHasGrapes(cart)}
+        />
+      )}
     </div>
   );
 }
 
 /**
- * @param {{checkoutUrl?: string}}
+ * @param {{checkoutUrl?: string, hasGrapes: boolean}}
  */
-function CartCheckoutActions({checkoutUrl}) {
+function CartCheckoutActions({checkoutUrl, hasGrapes}) {
+  const [state, setState] = useState('');
+  const selectId = useId();
+  const reason = hasGrapes ? grapeBlockReason(state) : '';
   if (!checkoutUrl) return null;
 
   return (
     <div>
       <CancellationNotice />
-      <a href={checkoutUrl} target="_self">
-        <p>Continue to Checkout &rarr;</p>
-      </a>
+      {hasGrapes && (
+        <div>
+          <p>{grapeNotice}</p>
+          <label htmlFor={selectId}>Shipping state for grape cuttings</label>
+          <select
+            id={selectId}
+            value={state}
+            required
+            aria-describedby={selectId + '-status'}
+            onChange={(event) => setState(event.target.value)}
+          >
+            <option value="">Select a state</option>
+            {shippingStates.map((code) => (
+              <option key={code} value={code}>{code}</option>
+            ))}
+          </select>
+          <p id={selectId + '-status'} role="status">{reason}</p>
+        </div>
+      )}
+      {!reason && (
+        <a href={checkoutUrl} target="_self">
+          <p>Continue to Checkout &rarr;</p>
+        </a>
+      )}
       <br />
     </div>
   );
