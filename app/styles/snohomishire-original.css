@@ -1930,3 +1930,24 @@ body{background-color:var(--cream);background-image:radial-gradient(#4c5c4910 .7
   outline: 2px solid #263b2c;
   outline-offset: 3px;
 }
+.sg-next h2 {
+  color: #263b2c;
+  font: 26px/1.25 Georgia, serif;
+  margin: 32px 0 16px;
+}
+.sg-crop-choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: 12px;
+}
+.sg-crop-choices a {
+  margin-top: 0;
+  font-size: 17px;
+  gap: 6px 10px;
+  padding: 16px;
+}
+.sg-crop-choices a > span:first-child {
+  font: bold 22px/1.2 Georgia, serif;
+  letter-spacing: normal;
+  text-transform: none;
+}
