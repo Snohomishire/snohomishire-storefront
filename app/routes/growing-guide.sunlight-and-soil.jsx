@@ -1,3 +1,4 @@
+import {GuideNext} from '../components/GuideNext';
 import {Link} from 'react-router';
 
 export const meta = () => [
@@ -225,6 +226,7 @@ export default function SunlightAndSoil() {
           <Link to="/collections/all">Explore the Store ↗</Link>
         </section>
 
+        <GuideNext current="sunlight-and-soil" />
         <Link className="sg-back" to="/">
           ← Back to Snohomishire
         </Link>

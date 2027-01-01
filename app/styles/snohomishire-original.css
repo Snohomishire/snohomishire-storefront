@@ -1898,3 +1898,35 @@ body{background-color:var(--cream);background-image:radial-gradient(#4c5c4910 .7
     .sno-guide-groups:has(.grape-guide-card) .sno-guide-card-body > ul { grid-row:span 3; }
   }
 }
+
+.sg-next a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 6px 18px;
+  padding: 20px 22px;
+  margin-top: 24px;
+  background: #ebe6d6;
+  color: #263b2c;
+  font: 22px/1.25 Georgia, serif;
+  text-decoration: none;
+  border-left: 3px solid #75805a;
+}
+.sg-next a > span:first-child {
+  grid-column: 1;
+  font: bold 12px/1.4 Arial, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+}
+.sg-next a > span:last-child {
+  grid-area: 1 / 2 / 3 / 3;
+  font-size: 28px;
+}
+.sg-next a:hover, .sg-next a:focus-visible {
+  background: #e1e5ce;
+  text-decoration: underline;
+}
+.sg-next a:focus-visible {
+  outline: 2px solid #263b2c;
+  outline-offset: 3px;
+}

@@ -1,3 +1,4 @@
+import {GuideNext} from './GuideNext';
 import {Link} from 'react-router';
 
 export const guides = [
@@ -78,7 +79,6 @@ function Grapes({side}) {
 
 export default function TableGrapeGuide({index}) {
   const guide = guides[index];
-  const next = guides[(index+1)%guides.length];
   return <main className="sg-page">
     <header className="sg-hero sg-hero-illustrated">
       <Grapes side="left"/><Grapes side="right"/>
@@ -99,7 +99,8 @@ export default function TableGrapeGuide({index}) {
       })}
       <section className="sg-checklist"><p className="sg-kicker">{guide.season}</p><h2>{guide.checklist}</h2><ul>{guide.tasks.map(t=><li key={t}>{t}</li>)}</ul></section>
       <section className="sg-cta"><h2>Ready to grow your own grapes?</h2><p>Explore grape cuttings from Snohomishire.</p><Link to="/collections/grape-cuttings">Browse grape cuttings</Link></section>
-      <div className="sg-back"><Link to={'/growing-guide/'+next.slug}>{next.title} →</Link> · <Link to="/">Back to home</Link></div>
+      <GuideNext current={guide.slug} />
+      <div className="sg-back"><Link to="/">Back to home</Link></div>
     </div>
   </main>;
 }

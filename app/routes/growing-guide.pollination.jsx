@@ -1,3 +1,4 @@
+import {GuideNext} from '../components/GuideNext';
 import ApplePollinationChart from '../components/ApplePollinationChart';
 import {Link} from 'react-router';
 
@@ -183,6 +184,7 @@ export default function Pollination() {
           <Link to="/collections/all">Explore the Store ↗</Link>
         </section>
 
+        <GuideNext current="pollination" />
         <Link className="sg-back" to="/">
           ← Back to Snohomishire
         </Link>
