@@ -1,3 +1,4 @@
+import {DahliaShipping} from '~/components/DahliaShipping';
 import {productDescription} from '~/lib/catalog.js';
 import {getScionInventory, productScions} from '~/lib/scion-inventory.server';
 import {isScionwoodVariant, scionStockLabel} from '~/lib/scion-inventory';
@@ -125,6 +126,7 @@ export default function Product() {
           price={selectedVariant?.price}
           compareAtPrice={selectedVariant?.compareAtPrice}
         />
+        <DahliaShipping handle={product.handle} />
         <br />
         <ProductForm
           comingSoon={product.handle === 'ivanetti-dahlia-tuber'}

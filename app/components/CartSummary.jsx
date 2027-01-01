@@ -1,3 +1,4 @@
+import {DahliaShipping} from '~/components/DahliaShipping';
 import {CancellationNotice} from './CancellationTerms';
 import {CartForm, Money} from '@shopify/hydrogen';
 import {useEffect, useId, useRef, useState} from 'react';
@@ -28,6 +29,7 @@ export function CartSummary({cart, layout}) {
           )}
         </dd>
       </dl>
+      <DahliaShipping cart={cart} />
       <CartDiscounts
         discountCodes={cart?.discountCodes}
         discountsHeadingId={discountsHeadingId}

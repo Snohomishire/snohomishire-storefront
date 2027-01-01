@@ -1,3 +1,4 @@
+import {DahliaShipping} from '~/components/DahliaShipping';
 import {cardVariant, categories} from '~/lib/catalog.js';
 import {getScionInventory, collectionScions} from '~/lib/scion-inventory.server';
 import {redirect, useLoaderData, useLocation, useNavigate} from 'react-router';
@@ -127,6 +128,7 @@ function changePageSize(event) {
   return (
     <div className="collection">
       <h1>{categories[collection.handle]?.[0] ?? collection.title}</h1>
+      <DahliaShipping handle={collection.handle} />
       <div className="catalog-tools">
         <label><input type="checkbox" checked={stockOnly} onChange={filterStock} /> In stock only</label>
         {!stockOnly && (collection.products.nodes.length > 12 || collection.products.pageInfo.hasNextPage || collection.products.pageInfo.hasPreviousPage) && <div>
